@@ -1,0 +1,40 @@
+/* Styles for the table */
+.styled-table {
+  width: 100%;
+  border-collapse: collapse; /* Merges borders into single border */
+  margin: 20px 0; /* Space above and below the table */
+  font-size: 1em; /* Base font size */
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1); /* Soft shadow */
+}
+
+.styled-table thead tr {
+  background-color: #000000; /* Header background color */
+  color: #ffffff; /* Header text color */
+  text-align: left; /* Align text to the left */
+}
+
+.styled-table th,
+.styled-table td {
+  padding: 12px 15px; /* Space inside cells */
+  border-bottom: 1px solid #ddd; /* Bottom border for cells */
+}
+
+.styled-table tbody tr {
+  transition: background-color 0.3s; /* Smooth background transition */
+}
+
+.styled-table tbody tr:hover {
+  background-color: #f1f1f1; /* Row highlight on hover */
+}
+
+.styled-table tbody tr:nth-child(even) {
+  background-color: #f9f9f9; /* Zebra striping for even rows */
+}
+
+.styled-table tbody tr:nth-child(odd) {
+  background-color: #ffffff; /* Zebra striping for odd rows */
+}
+
+.styled-table th {
+  font-weight: bold; /* Bold header text */
+}

@@ -1,0 +1,55 @@
+<div class="container">
+  <form [formGroup]="searchForm" (ngSubmit)="onSubmit()">
+    <div *ngIf="loading" class="loading-overlay">Loading...</div>
+
+    <div class="row">
+      <div class="col-md-2">
+        <div class="input-group mb-3">
+          <span class="input-group-text">Von</span>
+          <input
+            type="date"
+            class="form-control datepicker"
+            placeholder="Start"
+            formControlName="startDate" />
+        </div>
+      </div>
+
+      <div class="col-md-2">
+        <div class="input-group mb-3">
+          <span class="input-group-text">Bis</span>
+          <input
+            type="date"
+            class="form-control datepicker"
+            placeholder="Ende"
+            formControlName="endDate" />
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="input-group mb-3">
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Belegname / Kommentar"
+            aria-label="Belegname"
+            aria-describedby="searchButton"
+            formControlName="searchTerm" />
+        </div>
+      </div>
+
+      <div class="col-md-1">
+        <div class="form-check mb-3">Belege: {{ data?.length || 0 }}</div>
+      </div>
+
+      <div class="col-md-1">
+        <div class="form-check mb-3">
+          Gesamt: {{ totalSum || 0 | euroFormat }}
+        </div>
+      </div>
+    </div>
+  </form>
+
+  <div class="row">
+    <tec-accountsplitup [showSplitup]="true" [data]="data"></tec-accountsplitup>
+  </div>
+</div>

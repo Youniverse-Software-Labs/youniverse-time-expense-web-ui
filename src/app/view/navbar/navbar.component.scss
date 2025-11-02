@@ -1,0 +1,227 @@
+.tec-navbar {
+  position: fixed;
+  top: 39px;
+  left: -260px;
+  width: 260px;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.88);
+  color: white;
+  z-index: 1000;
+  max-height: 100%;
+  opacity: 0;
+  transition: left 0.3s ease-in-out, opacity 0.3s ease-in-out;
+  backdrop-filter: blur(4px);
+}
+
+.tec-navbar-extended {
+  left: 0;
+  opacity: 1;
+}
+
+.tec-notification {
+  position: fixed;
+  top: 39px;
+  padding: 1rem;
+  justify-content: left;
+  right: -400px;
+  width: 400px;
+  height: 100%;
+  z-index: 1000;
+  background-color: rgba(255, 255, 255, 0.88);
+  opacity: 0;
+  transition: right 0.3s ease-in-out, opacity 0.3s ease-in-out;
+  backdrop-filter: blur(4px);
+}
+
+.tec-notification-extended {
+  top: 39px;
+  right: 0px;
+  opacity: 1;
+  box-shadow: 0 0 1px 0 black;
+}
+
+.tec-navbar-headline {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 39px;
+  z-index: 1000;
+  overflow: hidden;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: rgba(0, 0, 0, 0.88);
+  backdrop-filter: blur(4px);
+}
+
+.tec-navbar-headline-buttons {
+  display: flex;
+  align-items: center;
+  border-radius: 0;
+}
+
+.tec-navbar-toggle-button {
+  color: var(--primary-black);
+  position: relative;
+  top: -2px;
+  font-size: 20px !important;
+  width: 42px !important;
+  height: 42px !important;
+  background-color: #ddd;
+  border: none;
+  z-index: 1001;
+  border-radius: 0;
+}
+
+.tec-navbar-content-section {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  margin-left: 0;
+}
+
+.tec-navbar-buttons {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.tec-navbar-top-section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-top: 10px;
+  color: #ccc;
+  width: 100%;
+}
+
+.tec-navbar-bottom-section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-top: auto;
+  margin-bottom: 40px;
+  margin-left: 15px;
+}
+
+.tec-navbar-bottom-text {
+  font-size: 12px;
+  color: #999;
+  margin-bottom: 8px;
+  width: 100%;
+}
+
+.tec-navbar-bottomline {
+  display: flex;
+  flex-direction: row;
+  justify-content: right;
+  width: 100%;
+  font-size: 10px;
+  margin-bottom: 5px;
+}
+
+.tec-navbar-bottomline-space {
+  width: 10px;
+}
+
+.tec-custom-button {
+  color: #ccc;
+  display: flex;
+  background-color: transparent;
+  border: none;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+  border-radius: 0;
+  justify-content: flex-start;
+  align-items: center;
+  padding: 14px 12px;
+  margin: 0;
+}
+
+.tec-custom-button:hover {
+  background-color: black;
+  color: white;
+}
+
+.tec-custom-button i {
+  font-size: 22px;
+  width: 25px;
+  text-align: center;
+  margin-right: 10px;
+}
+
+.tec-navbar-toggle-button {
+  color: var(--primary-black);
+  background-color: transparent;
+  border: none;
+  font-size: 22px;
+  width: 30px;
+  height: 30px;
+  padding: 0.3rem 0 0 0;
+  transition: background-color 0.2s, color 0.2s;
+  margin: 0.1rem;
+}
+
+.tec-navbar-toggle-button:hover {
+  background-color: black;
+  color: white;
+}
+
+.tec-navbar-toggle-button i {
+  color: var(--grey-brighter);
+}
+
+.tec-navbar-toggle-button:hover i {
+  color: white;
+}
+
+.highlighted i {
+  color: var(--highlight-bright);
+}
+
+.badge {
+  position: absolute;
+  top: 5px;
+  right: px;
+  background-color: red;
+  color: white;
+  border-radius: 40%;
+  padding: 1px 4px;
+}
+
+/* Smaller navbar for small displays */
+@media screen and (max-width: 420px) {
+  .tec-navbar-toggle-button {
+    font-size: 18px !important;
+    width: 36px !important;
+    height: 36px !important;
+  }
+
+  .tec-notification {
+    right: -320px;
+    width: 320px;
+  }
+
+  .tec-notification-extended {
+    right: 0px;
+  }
+}
+
+@media screen and (max-width: 360px) {
+  .tec-navbar-toggle-button {
+    font-size: 16px !important;
+    width: 28px !important;
+    height: 28px !important;
+  }
+  .tec-notification {
+    right: -280px;
+    width: 280px;
+  }
+
+  .tec-notification-extended {
+    right: 0px;
+  }
+}

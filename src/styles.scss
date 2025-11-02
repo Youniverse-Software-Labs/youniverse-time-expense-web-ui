@@ -1,0 +1,315 @@
+/* Importing Bootstrap SCSS file. */
+@import 'bootstrap/scss/bootstrap';
+
+:root {
+  --primary-color: #2281b9; // company logo color
+  --primary-color-bright: #4dbed3;
+  --primary-black: #212121;
+  --secondary-color: #212121; // secondary logo color
+  --header-color: #f2f2f2; // secondary logo color
+  --third-color: #ecc737;
+  --bg-color: #ffffff;
+  --highlight-color: #99cdd7;
+  --highlight-bright: #ffffff;
+  --grey-dark: #333333;
+  --grey-bright: #dfdfdf;
+  --grey-brighter: #e0e0e0;
+  --inner-page-width: 1280px;
+}
+
+.color-ccc {
+  color: #ccc;
+}
+
+.color-archived-text {
+  color: #a85353;
+}
+
+.color-red {
+  color: red;
+}
+
+.color-green {
+  color: darkgreen;
+}
+
+.background-color-white {
+  background-color: white;
+}
+
+@font-face {
+  font-family: 'Myriad Pro';
+  src: url('assets/myriad_pro_light.otf') format('opentype');
+  font-weight: normal;
+}
+
+@font-face {
+  font-family: 'Myriad Pro';
+  src: url('assets/myriad_prod_semi_bold.otf') format('opentype');
+  font-weight: bold;
+}
+
+* {
+  font-family: 'Myriad Pro', 'Lato', 'Helvetica Neue', Arial, Helvetica,
+    sans-serif;
+}
+
+html {
+  height: 90vh;
+}
+
+html,
+body {
+  color: var(--secondary-color);
+  margin: 0.2rem;
+  margin-top: 0.8rem;
+}
+
+h1 {
+  text-transform: none;
+  font-family: 'Myriad Pro', 'Lato', 'Helvetica Neue', Arial, Helvetica,
+    sans-serif;
+}
+
+label {
+  display: block;
+}
+
+.page {
+  display: flex;
+  justify-content: stretch;
+  flex-direction: column;
+  gap: 15px;
+  width: 50%;
+}
+
+.container-te {
+  display: flex;
+  gap: 15px;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tec-smaller-page {
+  max-width: 800px;
+}
+
+.fas {
+  line-height: inherit;
+}
+
+button,
+a.button {
+  box-sizing: inherit;
+  overflow: visible;
+  cursor: pointer;
+  display: inline-block;
+  min-height: 1em;
+  border: none;
+  vertical-align: initial;
+  background: #e0e1e2 none;
+  color: rgba(0, 0, 0, 0.6);
+  margin: 0 0.5em 0 0;
+  padding: 0.8em 0.9em;
+  text-transform: none;
+  text-shadow: none;
+  font-weight: 700;
+  line-height: 1.5em;
+  font-style: normal;
+  text-align: center;
+  text-decoration: none;
+  border-radius: 0.3rem;
+  user-select: none;
+  transition: opacity 0.1s ease, background-color 0.1s ease, color 0.1s ease,
+    box-shadow 0.1s ease, background 0.1s ease;
+  -webkit-tap-highlight-color: transparent;
+  box-shadow: inset 0 0 0 1px transparent, inset 0 0 0 0 rgba(34, 36, 38, 0.15);
+  font-size: 0.9rem;
+}
+button:hover,
+a.button:hover {
+  background-color: #cacbcd;
+}
+button:disabled,
+a.button:disabled,
+button:disabled:hover,
+a.button:disabled:hover {
+  cursor: not-allowed !important;
+  background-color: rgba(0, 0, 0, 0.05) !important;
+  color: #888888 !important;
+}
+
+input {
+  background: #ffffff;
+  border: 1px solid rgba(10, 10, 10, 0.3);
+  color: rgba(0, 0, 0, 0.9);
+  border-radius: 0.3rem;
+  transition: color 0.1s ease, border-color 0.1s ease;
+  line-height: 1.2;
+  width: 100%;
+}
+
+textarea {
+  overflow: auto;
+  padding: 1em;
+  box-shadow: inset 0 0 0 0 transparent;
+  font-size: 1em;
+  line-height: 1.2857;
+  resize: vertical;
+  vertical-align: top;
+  height: 12em;
+  min-height: 8em;
+  max-height: 24em;
+}
+
+/* Angular form styles for invalid fields */
+input.ng-invalid.ng-touched,
+textarea.ng-invalid.ng-touched,
+fieldset.ng-invalid.ng-touched input,
+fieldset.ng-invalid.ng-touched textarea {
+  outline-color: #d01919;
+  border-bottom-color: #d01919;
+  border-bottom-width: 0.2em;
+  margin-bottom: 20px;
+  outline: 0;
+}
+
+.tec-table {
+  width: 100%;
+  background-color: #ffffff;
+  border: 1px solid var(--grey-bright);
+  box-shadow: 1px 3px 6px rgba(0, 0, 0, 0.2);
+  padding: 10px;
+}
+
+.tec-table.table thead th {
+  background-color: var(--primary-color);
+  border-bottom: 1px solid var(--primary-color-bright);
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.4);
+  text-transform: uppercase;
+  font-weight: normal;
+  padding-bottom: 4px;
+}
+
+.tec-table.table tbody td {
+  padding: 8px;
+  text-align: left;
+  border-bottom: 1px solid var(--grey-brighter);
+  color: var(--font-color);
+  overflow: hidden;
+  white-space: nowrap;
+  width: fit-content;
+  vertical-align: middle;
+}
+
+.tec-toastr-title {
+  max-height: 1em;
+  overflow: hidden;
+}
+
+.tec-toastr-bottom {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  max-height: 20%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  margin: 0 auto;
+}
+
+.tec-toastr-success,
+.tec-toastr-error {
+  color: #fff; /* White text color */
+  padding: 12px; /* Padding around the content */
+  border-radius: 4px; /* Rounded corners */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2); /* Drop shadow for a subtle effect */
+  font-size: 14px; /* Font size for the text */
+  font-weight: bold; /* Bold text */
+  max-width: 400px; /* Limit the width of the toast message */
+  text-align: center; /* Center the text */
+  margin: 1px;
+}
+
+.tec-toastr-success::before,
+.tec-toastr-error::before {
+  content: '\f058'; /* Font Awesome checkmark icon (if using Font Awesome) */
+  font-family: 'Font Awesome 5 Free'; /* Font Awesome font family */
+  font-weight: 900; /* Bold icon */
+  font-size: 24px; /* Icon size */
+  margin-right: 8px; /* Space between icon and text */
+}
+
+.tec-toastr-success::before {
+  content: '\f058'; /* Font Awesome checkmark icon (if using Font Awesome) */
+}
+
+.tec-toastr-error::before {
+  content: '\f00d'; /* Font Awesome icon for "times" (X) */
+}
+
+/* Additional styles for a nice animation effect (optional) */
+.tec-toastr-success.animate,
+.tec-toastr-error.animate {
+  animation: slideIn 0.3s ease; /* Custom animation, adjust duration and easing as needed */
+}
+
+.tec-toastr-success {
+  background-color: rgba(0, 150, 0, 0.8); /* Green background color */
+}
+
+.tec-toastr-error {
+  background-color: rgba(192, 0, 0, 0.8);
+}
+
+/* Example keyframes for the slide-in animation */
+@keyframes slideIn {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.tec-small-button {
+  font-size: 0.9rem;
+  padding: 8px 16px;
+  border: none;
+  cursor: pointer;
+  border-radius: 4px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  transition: background-color 0.2s, box-shadow 0.2s, color 0.2s;
+}
+
+.tec-small-button {
+  color: var(--grey-dark);
+  background-color: var(--grey-bright);
+}
+
+.tec-small-button:hover {
+  background-color: var(--primary-color);
+  box-shadow: 3px 3px 3px rgba(0, 0, 0, 0.1);
+  color: white;
+}
+
+input,
+select {
+  padding: 0.45rem 0.75rem;
+  border-radius: 4px;
+}
+
+input[type='checkbox'],
+input[type='radio'] {
+  padding: 0;
+}

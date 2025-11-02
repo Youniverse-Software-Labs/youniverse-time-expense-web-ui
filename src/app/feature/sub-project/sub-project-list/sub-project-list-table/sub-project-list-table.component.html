@@ -1,0 +1,37 @@
+<div class="row">
+  <div class="row mt-4">
+    <div class="col-4 col-md-2 text-secondary">
+      <label i18n="subproject table name@@SubProjectTableInfo"
+        >Startdatum</label
+      >
+    </div>
+    <div class="col-8 col-md-4 text-secondary">
+      <label i18n="subproject table name@@SubProjectTableName"
+        >Unterprojekt</label
+      >
+    </div>
+
+    <div class="col-12 col-md-6 d-flex justify-content-md-end text-secondary">
+      <label i18n="subproject table actions@@SubProjectTableActions"></label>
+    </div>
+  </div>
+  <ng-container
+    *ngFor="
+      let subProject of project.subProjects
+        | filter : filterText
+        | filterArchived : includeArchived
+    ">
+    <tec-sub-project-list-table-row
+      [subProject]="subProject"
+      [archived]="
+        subProject.archived || project.archived
+      "></tec-sub-project-list-table-row>
+  </ng-container>
+  <div
+    *ngIf="project.subProjects.length === 0"
+    class="row justify-content-center p-3">
+    Keine Einträge vorhanden
+  </div>
+</div>
+<hr />
+<tec-fixed-project-list></tec-fixed-project-list>

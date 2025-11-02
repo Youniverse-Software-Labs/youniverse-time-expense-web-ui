@@ -1,0 +1,96 @@
+<form [formGroup]="form" (ngSubmit)="submitForm()">
+  <fieldset>
+    <div class="row">
+      <div class="col">
+        <div class="table-responsive mt-3">
+          <table class="tec-table table">
+            <thead class="table-dark">
+              <tr>
+                <th
+                  i18n="
+                    fixedproject projectdata@@SubProjectFormComponentProjectData"
+                  colspan="2">
+                  Festpreisprojektdaten
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <label
+                    for="name"
+                    i18n="fixedproject name@@SubProjectFormComponentName"
+                    >Name</label
+                  >
+                  <input
+                    formControlName="name"
+                    type="text"
+                    id="name"
+                    placeholder="Festpreis Projektname" />
+                </td>
+              </tr>
+              <tr></tr>
+              <tr>
+                <td>
+                  <div class="form-group">
+                    <label
+                      for="startDate"
+                      i18n="
+                        fixedproject startdate@@SubProjectFormComponentStartDate"
+                      >Startdatum</label
+                    ><input
+                      type="date"
+                      class="tec-date-input"
+                      id="startDate"
+                      formControlName="startDate" />
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <label
+                    for="budget"
+                    i18n="fixedproject name@@SubProjectFormComponentBudget"
+                    >Budget</label
+                  >
+                  <input
+                    formControlName="budget"
+                    type="text"
+                    id="budget"
+                    placeholder="Budget" />
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="row mt-3 mb-3">
+      <div class="col">
+        <button
+          [disabled]="form.invalid"
+          type="submit"
+          i18n="save btn@@FormComponentSaveButton">
+          Speichern
+        </button>
+        <button
+          type="button"
+          (click)="cancel()"
+          i18n="cancel btn@@FormComponentCancelButton">
+          Abbrechen
+        </button>
+        <button
+          *ngIf="editMode"
+          type="button"
+          (click)="create()"
+          class="fas fa-clone"></button>
+        <button
+          *ngIf="editMode"
+          type="button"
+          (confirm)="delete()"
+          appConfirm
+          class="fas fa-trash-alt"></button>
+      </div>
+    </div>
+  </fieldset>
+</form>

@@ -1,0 +1,52 @@
+<div class="tile">
+  <div class="slide-menu">
+    <button class="button" (confirm)="delete(item)" appConfirm>
+      <i class="fas fa-trash-alt color-red"></i>
+    </button>
+    <button class="button" (click)="download(item)">
+      <i class="fas fa-download"></i>
+    </button>
+  </div>
+  <div class="tile-image">
+    <div class="tile-content">
+      <div class="tile-content-row">
+        <div>
+          <span
+            *ngIf="item.document_type === 'invoice'"
+            class="fa-solid fa-file-invoice-dollar"></span>
+          <span
+            *ngIf="item.document_type === 'offer'"
+            class="fa-solid fa-file-lines"></span>
+          <span
+            *ngIf="item.document_type === 'letter'"
+            class="fa-solid fa-file"></span>
+        </div>
+      </div>
+      <br />
+      <div class="name">{{ item.title }}</div>
+      <div class="tile-content-row">
+        <div class="smallest">
+          {{ item.created_at | date : 'dd.MM.YYYY | HH:mm' }}
+        </div>
+      </div>
+      <div>
+        <p class="title">{{ item.name }}</p>
+      </div>
+    </div>
+  </div>
+  <div class="tile-content">
+    <div
+      class="tile-content-row"
+      *ngIf="
+        item.document_type === 'invoice' || item.document_type === 'offer'
+      ">
+      <div class="left-label">Stunden: {{ item.hours }}</div>
+      <div class="right-label">Umsatz: {{ item.cash }} €</div>
+    </div>
+    <div class="tile-content-row">
+      <div class="left-label smallest" *ngIf="item.creator">
+        {{ item.creator }}
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,163 @@
+<form [formGroup]="form" (ngSubmit)="submitForm()">
+  <fieldset>
+    <div class="row">
+      <div class="col-md-6">
+        <div class="table-responsive mt-3">
+          <table class="tec-table table">
+            <thead class="table-dark">
+              <tr>
+                <th i18n="customer company@@CustomerFormComponentCompany">
+                  Firma
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <label
+                    for="name"
+                    i18n="customer name@@CustomerFormComponentName"
+                    >Name</label
+                  >
+                  <input formControlName="name" type="text" id="name" />
+                  <label
+                    for="customerNumber"
+                    i18n="
+                      customer
+                      customernumber@@CustomerFormComponentCustomerNumber"
+                    >Kundennummer</label
+                  >
+                  <input
+                    formControlName="customerNumber"
+                    type="text"
+                    id="customerNumber" />
+                  <label
+                    for="customerSince"
+                    i18n="
+                      customer customersince@@CustomerFormComponentCustomerSince"
+                    >Kunde seit</label
+                  >
+                  <input
+                    formControlName="customerSince"
+                    type="date"
+                    id="customerSince" />
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="table-responsive mt-3">
+          <table class="tec-table table">
+            <thead class="table-dark">
+              <tr>
+                <th i18n="customer contact@@CustomerFormComponentContact">
+                  Kontakt
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <label
+                    for="contactPerson"
+                    i18n="
+                      customer contactperson@@CustomerFormComponentContactPerson"
+                    >Kontaktperson</label
+                  >
+                  <input
+                    formControlName="contactPerson"
+                    type="text"
+                    id="contactPerson" />
+                  <label
+                    for="mail"
+                    i18n="customer mail@@CustomerFormComponentMail"
+                    >Email</label
+                  >
+                  <input formControlName="mail" type="text" id="mail" />
+                  <label
+                    for="phone"
+                    i18n="customer phone@@CustomerFormComponentPhone"
+                    >Telefon</label
+                  >
+                  <input formControlName="phone" type="text" id="phone" />
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-6">
+        <div class="table-responsive mt-3">
+          <table class="tec-table table">
+            <thead class="table-dark">
+              <tr>
+                <th i18n="customer address@@CustomerFormComponentAddress">
+                  Adresse
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <div formGroupName="address">
+                    <label
+                      for="street"
+                      i18n="customer street@@CustomerFormComponentStreet"
+                      >Straße</label
+                    >
+                    <input formControlName="street" type="text" id="street" />
+                    <label
+                      for="zipCode"
+                      i18n="customer zipcode@@CustomerFormComponentZipCode"
+                      >Postleitzahl</label
+                    >
+                    <input formControlName="zipCode" type="text" id="zipCode" />
+                    <label
+                      for="city"
+                      i18n="customer city@@CustomerFormComponentCity"
+                      >Stadt</label
+                    >
+                    <input formControlName="city" type="text" id="city" />
+                    <label
+                      for="country"
+                      i18n="customer country@@CustomerFormComponentCountry"
+                      >Land</label
+                    >
+                    <input formControlName="country" type="text" id="country" />
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="col-md-6"></div>
+    </div>
+    <div class="row mt-2 mb-3">
+      <div class="col-md-12">
+        <button
+          [disabled]="form.invalid"
+          type="submit"
+          i18n="save btn@@FormComponentSaveButton">
+          Speichern
+        </button>
+        <button
+          type="button"
+          (click)="cancel()"
+          i18n="cancel btn@@FormComponentCancelButton">
+          Abbrechen
+        </button>
+        <button
+          *ngIf="editMode"
+          type="button"
+          (confirm)="delete()"
+          appConfirm
+          class="fas fa-trash-alt"></button>
+      </div>
+    </div>
+  </fieldset>
+</form>

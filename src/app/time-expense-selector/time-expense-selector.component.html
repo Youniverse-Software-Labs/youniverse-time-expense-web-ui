@@ -1,0 +1,35 @@
+<div class="time-expenses-container">
+  <h2 class="section-title">Abrechnung - Zeitnachweise</h2>
+
+  <div class="employee-time-expenses" *ngFor="let item of timeExpenses">
+    <div class="employee-header">
+      <h3 class="employee-name">{{ item.employee_name }}</h3>
+    </div>
+
+    <table class="time-expenses-table">
+      <thead class="table-dark">
+        <tr>
+          <th class="align-items-center">
+            <input
+              type="checkbox"
+              (change)="toggleAllSelected(item)"
+              [checked]="item.allSelected" />
+          </th>
+          <th *ngFor="let header of item.headers">{{ header }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let row of item.rows; let rowIndex = index">
+          <td>
+            <!-- Checkbox for individual row selection -->
+            <input
+              type="checkbox"
+              [checked]="isSelected(item, rowIndex)"
+              (change)="selectRow(item, rowIndex)" />
+          </td>
+          <td *ngFor="let data of row.rows">{{ data }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

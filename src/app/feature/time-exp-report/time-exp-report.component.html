@@ -1,0 +1,140 @@
+<div class="container">
+  <div class="row">
+    <div class="col col-lg-8 col-xl-6 mx-auto">
+      <div class="container">
+        <div class="row">
+          <div class="col-12">
+            <h1>Zeitaufwand Berichte</h1>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col">
+            <form>
+              <fieldset>
+                <div class="table-responsive mt-3">
+                  <table class="tec-table table">
+                    <thead class="table-dark">
+                      <tr>
+                        <th>Von</th>
+                        <th>Bis</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>
+                          <input
+                            type="date"
+                            class="tec-date-input"
+                            id="startDate"
+                            name="startDate"
+                            [(ngModel)]="startDate"
+                            [value]="Utilities.getFirstDayOfMonth()"
+                            required />
+                        </td>
+                        <td>
+                          <input
+                            type="date"
+                            class="tec-date-input"
+                            id="endDate"
+                            name="endDate"
+                            [(ngModel)]="endDate"
+                            [value]="Utilities.getCurrentDate()"
+                            required />
+                        </td>
+                      </tr>
+                      <tr>
+                        <th>Bericht für</th>
+                        <th></th>
+                      </tr>
+                      <!-- radioboxes for the Entities: Customer, Project, ProjectMember, SubProject -->
+                      <tr>
+                        <td>
+                          <div class="form-check ms-1">
+                            <input
+                              class="form-check-input"
+                              type="radio"
+                              id="project"
+                              name="entityType"
+                              value="project"
+                              checked />
+                            <label class="form-check-label" for="project"
+                              >{{
+                                Utilities.getEntityName('project', true)
+                              }}&nbsp;&nbsp;&nbsp;&nbsp;</label
+                            >
+                          </div>
+                        </td>
+                        <td>
+                          <div class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="radio"
+                              id="subProject"
+                              name="entityType"
+                              value="subproject" />
+                            <label class="form-check-label" for="subProject">{{
+                              Utilities.getEntityName('subProject', true)
+                            }}</label>
+                          </div>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td colspan="2">
+                          <div class="horiz-align-right">
+                            <button type="submit" (click)="submitForm()">
+                              Bericht erstellen
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </fieldset>
+            </form>
+          </div>
+        </div>
+
+        <div class="row mt-4">
+          <div class="col">
+            <!-- Anzeige der Result-Daten in einer Tabelle -->
+            <div *ngIf="reportData.length > 0">
+              Bericht für
+              {{ Utilities.getEntityName(reportRequest.aggregateBy, true) }}
+              {{ reportRequest.startDate | date : 'dd.MM.yyyy' }} -
+              {{ reportRequest.endDate | date : 'dd.MM.yyyy' }}
+            </div>
+            <div class="table-responsive mt-3">
+              <table class="tec-table table" *ngIf="reportData.length > 0">
+                <thead class="table-dark">
+                  <tr>
+                    <th *ngIf="reportData && reportData[0].projectId">
+                      Projekt
+                    </th>
+                    <th *ngIf="reportData && reportData[0].subProjectId">
+                      Unterprojekt
+                    </th>
+                    <th>Arbeitszeit</th>
+                    <th>Kosten</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let report of reportData">
+                    <td *ngIf="report.projectName">{{ report.projectName }}</td>
+                    <td *ngIf="report.subProjectName">
+                      {{ report.subProjectName }}
+                    </td>
+                    <td>
+                      {{ Utilities.formatAsTime(report.totalWorkMinutes) }} h
+                    </td>
+                    <td>{{ report.totalCost | currency : 'EUR' : true }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

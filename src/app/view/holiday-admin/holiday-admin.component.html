@@ -1,0 +1,27 @@
+<H3>Aktuelles Jahr</H3>
+<table class="table">
+  <thead class="table-dark">
+    <tr>
+      <th>Name</th>
+      <th>Vertragliche Urlaubstage</th>
+      <th>Urlaub in diesem Jahr</th>
+      <th>Urlaub übrig vom letzten Jahr</th>
+      <th>Verbrauchter Urlaub dieses Jahr</th>
+      <th>Verbleibender Urlaub dieses Jahr</th>
+      <th>Unbezahlter Urlaub</th>
+      <th>Jahr</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let member of details">
+      <td>{{ member.name }}</td>
+      <td>{{ member.contractedVacations }}</td>
+      <td>{{ member.vacationThisYear }}</td>
+      <td>{{ member.vacationLeftOverFromLastYear }}</td>
+      <td>{{ member.vacationSpentThisYear }}</td>
+      <td>{{ member.vacationLeftThisYear }}</td>
+      <td>{{ member.vacationSpentUnpaid }}</td>
+      <td>{{ member.year }}</td>
+    </tr>
+  </tbody>
+</table>

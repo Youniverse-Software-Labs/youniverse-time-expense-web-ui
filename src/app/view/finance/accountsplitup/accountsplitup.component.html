@@ -1,0 +1,40 @@
+<div *ngIf="showSplitup">
+  <h3 *ngIf="title">{{ title }}</h3>
+  <div *ngIf="data != null && data.length > 0; else noData">
+    <div class="table-container">
+      <table class="table table-bordered table-striped text-end">
+        <thead class="table-dark">
+          <tr>
+            <th scope="col">Wert</th>
+            <th scope="col">Datum</th>
+            <th scope="col">Beleg</th>
+            <th scope="col">Kontoname</th>
+            <th scope="col">Typ</th>
+            <th scope="col" class="text-start">Beschreibung</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Use ngFor to loop through data -->
+          <tr
+            *ngFor="let posting of data"
+            draggable="true"
+            (dragstart)="onDragStart($event, posting)"
+            (dragend)="onDragEnd($event, posting)">
+            <td>{{ posting.value | euroFormat }}</td>
+            <td>{{ posting.date | germanDateFormat }}</td>
+            <td>{{ posting.postingId }}</td>
+            <td>{{ posting.name }}</td>
+            <td>{{ posting.entryType }}</td>
+            <td class="text-start">{{ posting.description }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <ng-template #noData>
+    <div class="row text-center">
+      <p>Keine Belege gefunden.</p>
+    </div>
+  </ng-template>
+</div>

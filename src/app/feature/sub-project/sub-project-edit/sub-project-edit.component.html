@@ -1,0 +1,21 @@
+<div class="container">
+  <div class="row">
+    <div class="col col-lg-6 mx-auto">
+      <h1
+        i18n="
+          title edit subproject|main title of subproject editing
+          page@@SubProjectEditComponentTitle">
+        Unterprojekt bearbeiten
+      </h1>
+      <tec-sub-project-form
+        *ngIf="subProject$ | ngrxPush as subProject"
+        [inputValue]="subProject"
+        [projectMembers]="projectMembers$ | ngrxPush"
+        [editProjectMembers]="true"
+        (submitEvent)="update($event)"
+        (deleteEvent)="delete($event)"
+        (createEvent)="create($event)">
+      </tec-sub-project-form>
+    </div>
+  </div>
+</div>

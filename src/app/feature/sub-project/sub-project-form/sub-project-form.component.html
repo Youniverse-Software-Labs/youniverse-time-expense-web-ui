@@ -1,0 +1,319 @@
+<form [formGroup]="form" (ngSubmit)="submitForm()">
+  <fieldset>
+    <div class="row">
+      <div class="col">
+        <div class="table-responsive mt-3">
+          <table class="tec-table table">
+            <thead class="table-dark">
+              <tr>
+                <th
+                  i18n="
+                    subproject projectdata@@SubProjectFormComponentProjectData"
+                  colspan="2">
+                  Unterprojektdaten
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <label
+                    for="name"
+                    i18n="subproject name@@SubProjectFormComponentName"
+                    >Name</label
+                  >
+                  <input
+                    formControlName="name"
+                    type="text"
+                    id="name"
+                    placeholder="Unterprojekt" />
+                </td>
+              </tr>
+              <tr></tr>
+              <tr>
+                <td>
+                  <div class="form-group">
+                    <label
+                      for="startDate"
+                      i18n="
+                        subproject startdate@@SubProjectFormComponentStartDate"
+                      >Startdatum</label
+                    ><input
+                      type="date"
+                      class="tec-date-input"
+                      id="startDate"
+                      formControlName="startDate" />
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="form-group">
+                    <label
+                      for="rateType"
+                      i18n="
+                        subproject startdate@@SubProjectFormComponentStartDate"
+                      >Bezahlart</label
+                    >
+                    <select
+                      class="form-select"
+                      id="rateType"
+                      formControlName="rateType"
+                      required>
+                      @for (ratetype of RateType | keyvalue; track ratetype.key)
+                      {
+                      <option [value]="ratetype.value">
+                        {{ ratetype.key }}
+                      </option>
+                      }
+                    </select>
+                  </div>
+                </td>
+              </tr>
+
+              @if(form.getRawValue().rateType !== RateType.NONE) {
+              <tr>
+                <td>
+                  <div class="form-group">
+                    <label
+                      for="rateAmount"
+                      i18n="
+                        subproject startdate@@SubProjectFormComponentStartDate"
+                      >Preis</label
+                    >
+                    <div class="input-group">
+                      <span class="input-group-text">€</span>
+                      <input
+                        class="form-control"
+                        type="text"
+                        id="rateAmount"
+                        formControlName="rateAmount" />
+                    </div>
+                  </div>
+                </td>
+              </tr>
+              }
+              <div class="container-fluid">
+                <tr class="row">
+                  <td class="col">
+                    <div class="form-group">
+                      <label for="duration_input">Zeitkontingent</label>
+                      <input
+                        type="text"
+                        id="duration_input"
+                        class="form-control"
+                        #inputField
+                        [value]="durationInput"
+                        (change)="
+                          Utilities.parseDurationAndSetOnControl(
+                            inputField.value,
+                            this.form.controls.plannedMinutes
+                          )
+                        " />
+                    </div>
+                  </td>
+                  <td class="col">
+                    <label
+                      *ngIf="
+                        !this.form.controls.blockOnOverBudget.getRawValue()
+                      "
+                      for="planned"
+                      >Erfasst</label
+                    >
+                    <div id="booked">
+                      <span
+                        *ngIf="
+                          !this.form.controls.blockOnOverBudget.getRawValue()
+                        ">
+                        {{
+                          Utilities.formatDuration(
+                            this.form.controls.trackedMinutesTotal.getRawValue()
+                          )
+                        }}
+                      </span>
+                    </div>
+
+                    <label
+                      *ngIf="
+                        this.getOpenBudget() > 0 &&
+                        this.form.controls.blockOnOverBudget.getRawValue()
+                      "
+                      for="planned"
+                      class="color-green"
+                      >Kontigent verfügbar</label
+                    >
+                    <div id="planned">
+                      <span
+                        *ngIf="
+                          this.getOpenBudget() > 0 &&
+                          this.form.controls.blockOnOverBudget.getRawValue()
+                        ">
+                        {{ Utilities.formatDuration(this.getOpenBudget()) }}
+                      </span>
+                    </div>
+
+                    <label
+                      *ngIf="
+                        this.getOpenBudget() == 0 &&
+                        this.form.controls.blockOnOverBudget.getRawValue()
+                      "
+                      for="planned"
+                      class="color-green"
+                      >Kontigent exakt aufgebraucht</label
+                    >
+
+                    <label
+                      *ngIf="
+                        this.getOpenBudget() < 0 &&
+                        this.form.controls.blockOnOverBudget.getRawValue()
+                      "
+                      for="planned"
+                      class="color-red"
+                      >Kontigent überschritten</label
+                    >
+                    <span
+                      *ngIf="
+                        this.getOpenBudget() < 0 &&
+                        this.form.controls.blockOnOverBudget.getRawValue()
+                      "
+                      class="color-red">
+                      {{ this.getOpenBudget() }} min
+                    </span>
+                  </td>
+                </tr>
+              </div>
+              <tr>
+                <td>
+                  <div class="form-group">
+                    <label for="blockOnOverBudget"
+                      >Bei Budgetüberschreitung die Zeiterfassung sperren</label
+                    >
+                    <input
+                      type="checkbox"
+                      id="blockOnOverBudget"
+                      formControlName="blockOnOverBudget" />
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="col">
+          <ng-container *ngIf="editProjectMembers">
+            <div class="table-responsive">
+              <table class="tec-table table">
+                <thead class="table-dark">
+                  <tr>
+                    <th>Mitarbeiter</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <fieldset formArrayName="workerRows">
+                    <tr>
+                      <td>Name</td>
+                      <td>
+                        <label
+                          for="rateControl"
+                          i18n="
+                            subproject
+                            projectmemberrates@@SubProjectFormComponentProjectMemberRate"
+                          >Stundensatz</label
+                        >
+                      </td>
+                      <td></td>
+                      <td>
+                        <!--ADD LEADER LINE BUTTON-->
+                        <button
+                          type="button"
+                          (click)="addWorkerRowControl()"
+                          class="fas fa-add"></button>
+                      </td>
+                    </tr>
+                    <ng-container *ngIf="projectMembers">
+                      <ng-container
+                        *ngFor="let a of workerRows.controls; index as i"
+                        [formGroupName]="i">
+                        <tr>
+                          <td style="width: 100%">
+                            <!--DROPDOWN BOX FOR PROJECT LEADER-->
+                            <select
+                              class="form-select form-control"
+                              formControlName="projectMemberIdControl"
+                              id="projectMemberIdControl">
+                              <option
+                                value=""
+                                i18n="
+                                  subproject sel worker|please select if
+                                  dropdown
+                                  empty@@ProjectFormComponentSelectWorker">
+                                Bitte auswählen
+                              </option>
+                              <ng-container
+                                *ngFor="
+                                  let projectMember of projectMembers;
+                                  trackBy: trackByFn
+                                ">
+                                <option [value]="projectMember.id">
+                                  {{ projectMember.firstName }}
+                                  {{ projectMember.lastName }}
+                                </option>
+                              </ng-container>
+                            </select>
+                          </td>
+                          <td>
+                            <!--INPUT FIELD FOR RATE-->
+                            <input
+                              formControlName="rateControl"
+                              type="text"
+                              id="rateControl" />
+                          </td>
+                          <td>€</td>
+                          <td *ngIf="i === 0"></td>
+                          <td *ngIf="i >= 1">
+                            <!--REMOVE WORKER LINE BUTTON-->
+                            <button
+                              type="button"
+                              (click)="removeWorkerRowControl(i)"
+                              class="fas fa-trash-alt"></button>
+                          </td>
+                        </tr>
+                      </ng-container>
+                    </ng-container>
+                  </fieldset>
+                </tbody>
+              </table>
+            </div>
+          </ng-container>
+        </div>
+      </div>
+    </div>
+    <div class="row mt-3 mb-3">
+      <div class="col">
+        <button
+          [disabled]="form.invalid"
+          type="submit"
+          i18n="save btn@@FormComponentSaveButton">
+          Speichern
+        </button>
+        <button
+          type="button"
+          (click)="cancel()"
+          i18n="cancel btn@@FormComponentCancelButton">
+          Abbrechen
+        </button>
+        <button
+          *ngIf="editMode"
+          type="button"
+          (click)="create()"
+          class="fas fa-clone"></button>
+        <button
+          *ngIf="editMode"
+          type="button"
+          (confirm)="delete()"
+          appConfirm
+          class="fas fa-trash-alt"></button>
+      </div>
+    </div>
+  </fieldset>
+</form>

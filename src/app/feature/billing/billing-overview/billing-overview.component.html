@@ -1,0 +1,19 @@
+<div class="container">
+  <div class="row">
+    <div class="col mx-auto">
+      <h1 i18n>Projektabrechnungen</h1>
+    </div>
+  </div>
+  <div class="row mt-5">
+    <div class="col text-end">
+      <button class="btn btn-sm btn-outline-dark" [routerLink]="['create']">
+        <i class="fas fa-plus"></i> Abrechnung erstellen
+      </button>
+    </div>
+  </div>
+  <div class="row mt-3">
+    <div class="col">
+      <tec-billing-overview-table></tec-billing-overview-table>
+    </div>
+  </div>
+</div>

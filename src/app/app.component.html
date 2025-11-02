@@ -1,0 +1,9 @@
+<header>
+  <tec-navbar [version]="version" [user$]="user$"></tec-navbar>
+</header>
+<main class="mt-5 w-100">
+  <router-outlet></router-outlet>
+  <div class="d-flex justify-content-center">
+    <tec-spinner></tec-spinner>
+  </div>
+</main>

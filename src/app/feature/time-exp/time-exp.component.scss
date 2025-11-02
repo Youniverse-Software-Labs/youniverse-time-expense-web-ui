@@ -1,0 +1,116 @@
+// Text and font
+
+label {
+  color: #333333;
+  font-size: 15px;
+}
+
+.button-icon {
+  color: #666666;
+  margin-left: 0.3rem;
+  margin-right: 0.3rem;
+}
+
+.time-text {
+  min-height: 3em;
+  margin-top: 1em;
+}
+
+.head-text {
+  font-size: 17px;
+}
+
+.highlight-font {
+  font-size: 20px;
+  color: #2281b9;
+  font-weight: 600;
+}
+
+// Boxes layout
+
+.flex-container {
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: row-reverse;
+  justify-content: flex-start;
+  align-items: stretch;
+}
+
+.right-sidebar {
+  margin-left: auto;
+  margin-top: 10px;
+  margin-bottom: 20px;
+}
+
+.flex-spacer {
+  flex-grow: 1;
+  width: 0.5em;
+  min-height: 100%;
+}
+
+.container-te {
+  min-width: 500px;
+}
+
+.main-div {
+}
+
+/* Flexbox-Container für die Tabelle */
+.flex-row-container {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Tabellenkopf */
+.table-row-header {
+  display: flex;
+  justify-content: space-between;
+  //background-color: #f0f0f0; /* Hintergrundfarbe des Tabellenkopfs */
+  padding: 2px;
+  padding-right: 2px;
+  font-weight: bold;
+  border-bottom: 1px solid #ccc; /* Trennlinie unterhalb des Tabellenkopfs */
+  align-items: flex-end;
+}
+
+/* Media Queries for Viewports smaller than 420px */
+@media screen and (max-width: 420px) {
+  .page-content {
+    transform: scale(0.85);
+    transform-origin: top center;
+  }
+}
+
+@media screen and (max-width: 400px) {
+  .page-content {
+    transform: scale(0.75);
+    transform-origin: top center;
+  }
+}
+
+@media screen and (max-width: 360px) {
+  .page-content {
+    transform: scale(0.7);
+    transform-origin: top center;
+  }
+}
+
+/* Media Query for 1 column medium 420px to 957px */
+@media screen and (min-width: 421px) {
+  .flex-container {
+    flex-direction: column; /* Ändere die Flexbox-Ausrichtung auf column */
+    align-items: center; /* Horizontal in der Mitte ausrichten */
+  }
+  .work-time-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  /* Stil für Arbeitsbeginn, Arbeitsende und Pausenzeit */
+  .form-group {
+    flex: 1;
+    margin-right: 10px;
+  }
+}

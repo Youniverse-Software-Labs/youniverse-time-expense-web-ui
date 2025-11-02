@@ -1,0 +1,15 @@
+<div class="container">
+  <div class="row">
+    <div class="col col-lg-6 mx-auto">
+      <h1
+        i18n="
+          title create subproject|main title of subproject create
+          page@@SubProjectCreateComponentTitle">
+        Unterprojekt erstellen
+      </h1>
+      <tec-sub-project-form
+        (submitEvent)="create($event)"
+        [editProjectMembers]="false" />
+    </div>
+  </div>
+</div>

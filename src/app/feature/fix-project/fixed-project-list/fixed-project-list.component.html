@@ -1,0 +1,41 @@
+<div class="row">
+  <div class="row mt-4">
+    <div class="col-8 col-md-6 text-secondary">
+      <label i18n="fixedproject table name@@FixedProjectTableName"
+        >Festpreisprojekt</label
+      >
+    </div>
+    <div class="col-4 col-md-3 text-secondary">
+      <label i18n="fixedproject table name@@FixedProjectTableInfo"
+        >Startdatum</label
+      >
+    </div>
+    <div class="col-12 col-md-3 d-flex justify-content-md-end text-secondary">
+      <button
+        [routerLink]="['fixed-projects', 'create']"
+        class="fas fa-add ms-3"></button>
+    </div>
+  </div>
+  <div *ngIf="!isLoading(); else spinnerBlock">
+    <ng-container *ngFor="let fixedProject of fixedProjects()">
+      <tec-fixed-project-list-table-row
+        [fixedProject]="fixedProject"
+        (clickedDelete)="onDelete($event)"
+        (clickedDuplicate)="
+          onDuplicate($event)
+        "></tec-fixed-project-list-table-row>
+    </ng-container>
+  </div>
+  <div
+    *ngIf="!isLoading() && fixedProjects().length === 0"
+    class="row justify-content-center p-3">
+    Keine Einträge vorhanden
+  </div>
+  <ng-template #spinnerBlock>
+    <div *ngIf="isLoading()" class="row justify-content-center p-3">
+      <div class="spinner-border" role="status">
+        <span class="visually-hidden">Loading...</span>
+      </div>
+    </div>
+  </ng-template>
+</div>

@@ -1,0 +1,294 @@
+<div class="container">
+  <ng-container
+    *ngIf="
+      (holidays$ | async) ?? []
+        | filter : selectedStatus
+        | filter : filterText as holidays
+    ">
+    <div class="row mt-3">
+      <div class="col col-sm-12 col-lg-4 order-lg-1">
+        <tec-time-sheet-calendar
+          (dayClicked)="chooseDate($event)"
+          [setCurrentDate]="startDate"
+          [highlightedRed]="selectedDays"
+          [highlightedGreen]="approvedDays"
+          [highlightedBlue]="pendingDays"
+          [highlightedNationalHolidays]="
+            nationalHolidays
+          "></tec-time-sheet-calendar>
+      </div>
+      <!-- MANAGE VIEW: HEADLINE -->
+      <ng-container
+        *ngIf="permissionService.hasAdminPermission() && manageView">
+        <div class="col-12 col-md-6 d-flex flex-column justify-content-between">
+          <div class="row mt-2">
+            <div class="col">
+              <h1>Urlaubsverwaltung</h1>
+            </div>
+          </div>
+        </div>
+      </ng-container>
+      <!-- EMPLOYEE VIEW: HEADLINE AND REQUEST FORM -->
+      <ng-container *ngIf="!manageView && (employee$ | async) as employee">
+        <div class="col col-lg-8">
+          <div class="row mt-3 mt-md-0 mb-2">
+            <div class="col-12">
+              <h1>Urlaub</h1>
+              Hallo
+              <span class="text-primary">{{
+                employee?.firstName + ' ' + employee?.lastName
+              }}</span
+              >, bitte beantrage hier deinen Urlaub.
+            </div>
+          </div>
+          <div class="col col-lg-8">
+            <form>
+              <fieldset>
+                <div class="row">
+                  <div class="col-6">
+                    <label for="startDate">Von</label>
+                    <input
+                      type="date"
+                      class="tec-date-input"
+                      name="startDate"
+                      id="startDate"
+                      (change)="requestChanged()"
+                      [(ngModel)]="startDate"
+                      required />
+                  </div>
+                  <div class="col-6">
+                    <label for="endDate">Bis</label>
+                    <input
+                      type="date"
+                      class="tec-date-input"
+                      name="endDate"
+                      id="endDate"
+                      [(ngModel)]="endDate"
+                      (change)="requestChanged()"
+                      required />
+                  </div>
+                  <div class="col-6 mt-2">
+                    <div class="form-check">
+                      <label class="form-check-label" for="halfDay"
+                        >Halbtags</label
+                      >
+                      <input
+                        type="checkbox"
+                        class="form-check-input"
+                        name="halfDay"
+                        id="halfDay"
+                        [(ngModel)]="halfDay"
+                        (change)="requestChanged()" />
+                    </div>
+                  </div>
+                  <div class="col-6 mt-2">
+                    <div class="form-check">
+                      <label class="form-check-label" for="paid">Bezahlt</label>
+                      <input
+                        type="checkbox"
+                        class="form-check-input"
+                        name="paid"
+                        id="paid"
+                        [(ngModel)]="paid"
+                        (change)="requestChanged()" />
+                    </div>
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col-12 mt-2">
+                    <input
+                      type="text"
+                      class="tec-text-input"
+                      id="comment"
+                      name="comment"
+                      [(ngModel)]="comment"
+                      placeholder="Kommentar" />
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col mt-3">
+                    <button type="submit" (click)="submitForm()">
+                      Urlaub beantragen
+                    </button>
+                  </div>
+                </div>
+              </fieldset>
+            </form>
+          </div>
+        </div>
+      </ng-container>
+    </div>
+    <!-- EMPLOYEE VIEW: OWN HOLIDAY REQUEST SUMMARY -->
+    <ng-container *ngIf="!manageView && (employee$ | async)">
+      <div class="row mt-4">
+        <H4
+          >Meine Urlaubsanträge ({{
+            (
+              (holidays$ | async) ?? []
+              | filterHolidaysWithoutType : HolidayStatus.NationalHoliday
+            )?.length
+          }})</H4
+        >
+      </div>
+      <ng-container *ngIf="projectMemberWorkingDetails$ | async as vacations">
+        <div class="row mt-2">
+          <div class="col-12 col-lg-3">
+            <span class="text-primary">{{
+              vacations.vacationLeftThisYear | number : '1.0-1'
+            }}</span>
+            von
+            <span class="text-primary">{{
+              vacations.vacationThisYear | number : '1.0-1'
+            }}</span>
+            Urlaubstagen übrig im Zeitraum
+          </div>
+          <div class="col-12 col-lg-9">
+            (<span class="text-primary">{{
+              vacations.contractedVacations | number : '1.0-1'
+            }}</span>
+            / Jahr vertraglich,
+            <span class="text-primary">{{
+              vacations.vacationLeftOverFromLastYear | number : '1.0-1'
+            }}</span>
+            übrig aus Vorjahr)
+          </div>
+        </div>
+        <div class="row mt-2 mb-2">
+          <div class="col-12 col-lg-3">
+            Genehmigte bezahlte Urlaubstage:
+            <!--            <span class="text-primary">{{ (holidays$ | async) ?? [] | filterHolidaysWithType: HolidayStatus.Approved | sum: 'nettoDays' : 'paid' : true | number: '1.0-1'}}</span>-->
+            <span class="text-secondary">{{
+              vacations.vacationSpentThisYear | number : '1.0-1'
+            }}</span>
+          </div>
+          <div class="col-12 col-lg-9">
+            Genehmigte unbezahlte Urlaubstage:
+            <!--            <span class="text-primary">{{ (holidays$ | async) ?? [] | filterHolidaysWithType: HolidayStatus.Approved | sum: 'nettoDays' : 'paid' : false | number: '1.0-1'}}</span>-->
+            <span class="text-secondary">{{
+              vacations.vacationSpentUnpaid | number : '1.0-1'
+            }}</span>
+          </div>
+        </div>
+      </ng-container>
+    </ng-container>
+    <!-- FILTERS AND TABLE -->
+    <div class="row mt-2">
+      <div class="col-6 col-md-3">
+        <input type="text" [(ngModel)]="filterText" placeholder="Suche" />
+      </div>
+      <div class="col-6 col-md-3">
+        <select
+          class="form-select form-control"
+          [(ngModel)]="selectedStatus"
+          name="holidayStatus">
+          <option value="Pending">Ausstehend</option>
+          <option value="Approved">Genehmigt</option>
+          <option value="Rejected">Abgelehnt</option>
+          <option value="NationalHoliday">Feiertage</option>
+          <option value="">Alle</option>
+        </select>
+      </div>
+    </div>
+    <div class="row mt-3">
+      <div class="col">
+        <div class="table-responsive">
+          <table class="tec-table table">
+            <thead>
+              <tr>
+                <td class="text-nowrap">
+                  Summe Tage:
+                  <span class="text-primary">{{
+                    holidays | sum : 'nettoDays' | number : '1.0-1'
+                  }}</span>
+                </td>
+                <td class="text-nowrap">
+                  Halbe Tage:
+                  <span class="text-primary">{{
+                    holidays | sum : 'nettoDays' : 'halfDay' | number : '1.0-1'
+                  }}</span>
+                </td>
+                <td class="text-nowrap">
+                  Bezahlte:
+                  <span class="text-primary">{{
+                    holidays
+                      | sum : 'nettoDays' : 'paid' : true
+                      | number : '1.0-1'
+                  }}</span>
+                </td>
+                <td class="text-nowrap" colspan="3">
+                  Unbezahlte:
+                  <span class="text-primary">{{
+                    holidays
+                      | sum : 'nettoDays' : 'paid' : false
+                      | number : '1.0-1'
+                  }}</span>
+                </td>
+              </tr>
+            </thead>
+            <thead class="table-dark">
+              <tr>
+                <th *ngIf="manageView">Name</th>
+                <th>Von</th>
+                <th>Bis</th>
+                <th class="text-center">Netto Tage</th>
+                <th class="text-center">Halbtags</th>
+                <th class="text-center">Bezahlt</th>
+                <th class="text-center">Status</th>
+                <th>Kommentar</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let holiday of holidays">
+                <td *ngIf="manageView">{{ holiday.projectMemberName }}</td>
+                <td>{{ holiday.startDate | date : 'dd.MM.yyyy' }}</td>
+                <td>{{ holiday.endDate | date : 'dd.MM.yyyy' }}</td>
+                <td class="text-center">{{ holiday.nettoDays }}</td>
+                <td class="text-center">
+                  {{ holiday.halfDay ? 'ja' : 'nein' }}
+                </td>
+                <td class="text-center">{{ holiday.paid ? 'ja' : 'nein' }}</td>
+                <td
+                  class="text-center"
+                  [innerHTML]="holiday.status | statusTerm"></td>
+                <td>{{ holiday.comment }}</td>
+                <td>
+                  <ng-container
+                    *ngIf="
+                      manageView &&
+                      holiday.status !== HolidayStatus.NationalHoliday
+                    ">
+                    <button
+                      (click)="approveHoliday(holiday)"
+                      class="fas fa-check"
+                      i18n-title="@@HolidaysComponentApproveButton"
+                      title="Urlaub bestätigen"></button>
+                    <button
+                      (click)="setPendingHoliday(holiday)"
+                      class="fas fa-hourglass-half"
+                      i18n-title="@@HolidaysComponentSetPendingButton"
+                      title="Urlaub ausstehend setzen"></button>
+                    <button
+                      (click)="rejectHoliday(holiday)"
+                      class="fas fa-times-circle"
+                      i18n-title="@@HolidaysComponentRejectButton"
+                      title="Urlaub ablehnen"></button>
+                  </ng-container>
+                  <button
+                    (confirm)="deleteHoliday(holiday)"
+                    appConfirm
+                    class="fas fa-trash-alt"
+                    i18n-title="@@HolidaysComponentDeleteButton"
+                    title="Urlaub löschen"></button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+  <ng-container *ngIf="manageView">
+    <tec-holiday-admin></tec-holiday-admin>
+  </ng-container>
+</div>

@@ -1,0 +1,104 @@
+.category-tree {
+  list-style-type: none;
+  padding-left: 20px;
+}
+
+.category-node {
+  position: relative;
+  padding: 5px 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  margin-bottom: 5px;
+  height: 36px; /* Set height to match table headers */
+}
+
+.category-node.node {
+  background-color: #000; /* Black background for nodes */
+  color: #fff; /* White font for nodes */
+  #border-radius: 5px;
+}
+
+.category-node.leaf {
+  background-color: #f5f5f5; /* Light gray background for leaves */
+  color: #000; /* Black font for leaves */
+  #border-radius: 5px;
+}
+
+.btn {
+  color: inherit;
+}
+
+.category-name {
+  margin-left: 8px;
+  font-weight: bold;
+  border-radius: 5px;
+}
+
+.category-toggle {
+  margin-right: 10px; /* Space between toggle and name */
+  font-weight: bold;
+  font-size: 12px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.category-name {
+  margin-right: 15px; /* Space between name and input field */
+  font-weight: bold;
+}
+
+.keyword-input {
+  margin-left: auto; /* Push the input field to the end */
+  padding: 5px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 14px;
+  min-width: 300px; /* Minimum width for input field */
+}
+
+.category-node:hover {
+  background-color: #e8e8e8; /* Slightly darker background on hover */
+}
+
+.node {
+  background-color: #000; /* Black background for nodes with children */
+  color: #fff; /* White font for nodes with children */
+}
+
+.leaf {
+  background-color: #f5f5f5; /* Light gray background for leaves */
+  color: #000; /* Black font for leaves */
+}
+
+.category-node {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px;
+}
+
+.category-info {
+  display: flex;
+  align-items: center;
+}
+
+.category-toggle {
+  cursor: pointer;
+  margin-right: 8px;
+}
+
+.category-name {
+  margin-right: 10px;
+}
+
+.category-actions {
+  display: flex;
+  gap: 5px;
+}
+
+.category-actions button {
+  padding: 3px 6px;
+  font-size: 14px;
+  cursor: pointer;
+}

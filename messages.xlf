@@ -1,0 +1,713 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file source-language="en-US" datatype="plaintext" original="ng2.template">
+    <body>
+      <trans-unit id="8323480118482065202" datatype="html">
+        <source>Projekt abrechnen</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feature/billing/billing-create/billing-create.component.html</context>
+          <context context-type="linenumber">4</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="InvoiceItemAdd" datatype="html">
+        <source>Positionen aus Projekt übernehmen</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feature/billing/billing-form/billing-form.component.html</context>
+          <context context-type="linenumber">75</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="InvoiceCreate" datatype="html">
+        <source>Positionen aus Projekt übernehmen</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feature/billing/billing-form/billing-form.component.html</context>
+          <context context-type="linenumber">128</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feature/billing/billing-form/billing-form.component.html</context>
+          <context context-type="linenumber">136</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7369620993965844084" datatype="html">
+        <source>Projektabrechnungen</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feature/billing/billing-overview/billing-overview.component.html</context>
+          <context context-type="linenumber">4</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="CustomerCreateComponentTitle" datatype="html">
+        <source> Kunden erstellen </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feature/customer/customer-create/customer-create.component.html</context>
+          <context context-type="linenumber">7,9</context>
+        </context-group>
+        <note priority="1" from="description">main title of customer creation
+          page</note>
+        <note priority="1" from="meaning">title create customer</note>
+      </trans-unit>
+      <trans-unit id="CustomerEditComponentTitle" datatype="html">
+        <source> Kunden bearbeiten </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feature/customer/customer-edit/customer-edit.component.html</context>
+          <context context-type="linenumber">7,9</context>
+        </context-group>
+        <note priority="1" from="description">main title of customer editing
+          page</note>
+        <note priority="1" from="meaning">title edit customer</note>
+      </trans-unit>
+      <trans-unit id="CustomerFormComponentCompany" datatype="html">
+        <source> Firma </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feature/customer/customer-form/customer-form.component.html</context>
+          <context context-type="linenumber">9,11</context>
+        </context-group>
+        <note priority="1" from="description">customer company</note>
+      </trans-unit>
+      <trans-unit id="CustomerFormComponentName" datatype="html">
+        <source>Name</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feature/customer/customer-form/customer-form.component.html</context>
+          <context context-type="linenumber">20</context>
+        </context-group>
+        <note priority="1" from="description">customer name</note>
+      </trans-unit>
+      <trans-unit id="CustomerFormComponentCustomerNumber" datatype="html">
+        <source>Kundennummer</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feature/customer/customer-form/customer-form.component.html</context>
+          <context context-type="linenumber">28</context>
+        </context-group>
+        <note priority="1" from="description">customer
+                      customernumber</note>
+      </trans-unit>
+      <trans-unit id="CustomerFormComponentCustomerSince" datatype="html">
+        <source>Kunde seit</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feature/customer/customer-form/customer-form.component.html</context>
+          <context context-type="linenumber">38</context>
+        </context-group>
+        <note priority="1" from="description">customer customersince</note>
+      </trans-unit>
+      <trans-unit id="CustomerFormComponentContact" datatype="html">
+        <source> Kontakt </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feature/customer/customer-form/customer-form.component.html</context>
+          <context context-type="linenumber">55,57</context>
+        </context-group>
+        <note priority="1" from="description">customer contact</note>
+      </trans-unit>
+      <trans-unit id="CustomerFormComponentContactPerson" datatype="html">
+        <source>Kontaktperson</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feature/customer/customer-form/customer-form.component.html</context>
+          <context context-type="linenumber">67</context>
+        </context-group>
+        <note priority="1" from="description">customer contactperson</note>
+      </trans-unit>
+      <trans-unit id="CustomerFormComponentMail" datatype="html">
+        <source>Email</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feature/customer/customer-form/customer-form.component.html</context>
+          <context context-type="linenumber">76</context>
+        </context-group>
+        <note priority="1" from="description">customer mail</note>
+      </trans-unit>
+      <trans-unit id="CustomerFormComponentPhone" datatype="html">
+        <source>Telefon</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feature/customer/customer-form/customer-form.component.html</context>
+          <context context-type="linenumber">82</context>
+        </context-group>
+        <note priority="1" from="description">customer phone</note>
+      </trans-unit>
+      <trans-unit id="CustomerFormComponentAddress" datatype="html">
+        <source> Adresse </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feature/customer/customer-form/customer-form.component.html</context>
+          <context context-type="linenumber">98,100</context>
+        </context-group>
+        <note priority="1" from="description">customer address</note>
+      </trans-unit>
+      <trans-unit id="CustomerFormComponentStreet" datatype="html">
+        <source>Straße</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feature/customer/customer-form/customer-form.component.html</context>
+          <context context-type="linenumber">110</context>
+        </context-group>
+        <note priority="1" from="description">customer street</note>
+      </trans-unit>
+      <trans-unit id="CustomerFormComponentZipCode" datatype="html">
+        <source>Postleitzahl</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feature/customer/customer-form/customer-form.component.html</context>
+          <context context-type="linenumber">116</context>
+        </context-group>
+        <note priority="1" from="description">customer zipcode</note>
+      </trans-unit>
+      <trans-unit id="CustomerFormComponentCity" datatype="html">
+        <source>Stadt</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feature/customer/customer-form/customer-form.component.html</context>
+          <context context-type="linenumber">122</context>
+        </context-group>
+        <note priority="1" from="description">customer city</note>
+      </trans-unit>
+      <trans-unit id="CustomerFormComponentCountry" datatype="html">
+        <source>Land</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feature/customer/customer-form/customer-form.component.html</context>
+          <context context-type="linenumber">128</context>
+        </context-group>
+        <note priority="1" from="description">customer country</note>
+      </trans-unit>
+      <trans-unit id="FormComponentSaveButton" datatype="html">
+        <source> Speichern </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feature/customer/customer-form/customer-form.component.html</context>
+          <context context-type="linenumber">145,147</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feature/fix-project/fixed-project-form/fixed-project-form.component.html</context>
+          <context context-type="linenumber">73,75</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feature/project-member/project-member-form/project-member-form.component.html</context>
+          <context context-type="linenumber">78,80</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feature/project/project-form/project-form.component.html</context>
+          <context context-type="linenumber">130,132</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feature/sub-project/sub-project-form/sub-project-form.component.html</context>
+          <context context-type="linenumber">249,251</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/view/document-form/document-form.component.html</context>
+          <context context-type="linenumber">305,307</context>
+        </context-group>
+        <note priority="1" from="description">save btn</note>
+      </trans-unit>
+      <trans-unit id="FormComponentCancelButton" datatype="html">
+        <source> Abbrechen </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feature/customer/customer-form/customer-form.component.html</context>
+          <context context-type="linenumber">151,153</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feature/fix-project/fixed-project-form/fixed-project-form.component.html</context>
+          <context context-type="linenumber">79,81</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feature/project-member/project-member-form/project-member-form.component.html</context>
+          <context context-type="linenumber">84,86</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feature/project/project-form/project-form.component.html</context>
+          <context context-type="linenumber">136,138</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feature/sub-project/sub-project-form/sub-project-form.component.html</context>
+          <context context-type="linenumber">255,257</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/view/document-form/document-form.component.html</context>
+          <context context-type="linenumber">311,313</context>
+        </context-group>
+        <note priority="1" from="description">cancel btn</note>
+      </trans-unit>
+      <trans-unit id="CustomerListComponentCreateButton" datatype="html">
+        <source>Kunden erstellen</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feature/customer/customer-list/customer-list.component.html</context>
+          <context context-type="linenumber">17</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="CustomerListComponentEditButton" datatype="html">
+        <source>Kunden ändern</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feature/customer/customer-list/customer-list.component.html</context>
+          <context context-type="linenumber">59</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="CustomerListComponentDuplicateButton" datatype="html">
+        <source>Kunden duplizieren</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feature/customer/customer-list/customer-list.component.html</context>
+          <context context-type="linenumber">64</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="CustomerListComponentDeleteButton" datatype="html">
+        <source>Kunden löschen</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feature/customer/customer-list/customer-list.component.html</context>
+          <context context-type="linenumber">70</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="FixedProjectCreateComponentTitle" datatype="html">
+        <source> Festpreisprojekt erstellen </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feature/fix-project/fixed-project-create/fixed-project-create.component.html</context>
+          <context context-type="linenumber">7,9</context>
+        </context-group>
+        <note priority="1" from="description">main title of fixedproject create
+          page</note>
+        <note priority="1" from="meaning">title create fixedproject</note>
+      </trans-unit>
+      <trans-unit id="SubProjectEditComponentTitle" datatype="html">
+        <source> Fixpreisprojekt bearbeiten </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feature/fix-project/fixed-project-edit/fixed-project-edit.component.html</context>
+          <context context-type="linenumber">7,9</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feature/sub-project/sub-project-edit/sub-project-edit.component.html</context>
+          <context context-type="linenumber">7,9</context>
+        </context-group>
+        <note priority="1" from="description">main title of fixedproject editing
+          page</note>
+        <note priority="1" from="meaning">title edit fixedproject</note>
+      </trans-unit>
+      <trans-unit id="SubProjectFormComponentProjectData" datatype="html">
+        <source> Festpreisprojektdaten </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feature/fix-project/fixed-project-form/fixed-project-form.component.html</context>
+          <context context-type="linenumber">12,14</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feature/sub-project/sub-project-form/sub-project-form.component.html</context>
+          <context context-type="linenumber">12,14</context>
+        </context-group>
+        <note priority="1" from="description">fixedproject projectdata</note>
+      </trans-unit>
+      <trans-unit id="SubProjectFormComponentName" datatype="html">
+        <source>Name</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feature/fix-project/fixed-project-form/fixed-project-form.component.html</context>
+          <context context-type="linenumber">23</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feature/sub-project/sub-project-form/sub-project-form.component.html</context>
+          <context context-type="linenumber">23</context>
+        </context-group>
+        <note priority="1" from="description">fixedproject name</note>
+      </trans-unit>
+      <trans-unit id="SubProjectFormComponentStartDate" datatype="html">
+        <source>Startdatum</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feature/fix-project/fixed-project-form/fixed-project-form.component.html</context>
+          <context context-type="linenumber">40</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feature/sub-project/sub-project-form/sub-project-form.component.html</context>
+          <context context-type="linenumber">40</context>
+        </context-group>
+        <note priority="1" from="description">fixedproject startdate</note>
+      </trans-unit>
+      <trans-unit id="SubProjectFormComponentBudget" datatype="html">
+        <source>Budget</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feature/fix-project/fixed-project-form/fixed-project-form.component.html</context>
+          <context context-type="linenumber">54</context>
+        </context-group>
+        <note priority="1" from="description">fixedproject name</note>
+      </trans-unit>
+      <trans-unit id="FixedProjectTableName" datatype="html">
+        <source>Festpreisprojekt</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feature/fix-project/fixed-project-list/fixed-project-list.component.html</context>
+          <context context-type="linenumber">5</context>
+        </context-group>
+        <note priority="1" from="description">fixedproject table name</note>
+      </trans-unit>
+      <trans-unit id="FixedProjectTableInfo" datatype="html">
+        <source>Startdatum</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feature/fix-project/fixed-project-list/fixed-project-list.component.html</context>
+          <context context-type="linenumber">10</context>
+        </context-group>
+        <note priority="1" from="description">fixedproject table name</note>
+      </trans-unit>
+      <trans-unit id="HolidaysComponentApproveButton" datatype="html">
+        <source>Urlaub bestätigen</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feature/holidays/holidays.component.html</context>
+          <context context-type="linenumber">265</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="HolidaysComponentSetPendingButton" datatype="html">
+        <source>Urlaub ausstehend setzen</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feature/holidays/holidays.component.html</context>
+          <context context-type="linenumber">270</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="HolidaysComponentRejectButton" datatype="html">
+        <source>Urlaub ablehnen</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feature/holidays/holidays.component.html</context>
+          <context context-type="linenumber">275</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="HolidaysComponentDeleteButton" datatype="html">
+        <source>Urlaub löschen</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feature/holidays/holidays.component.html</context>
+          <context context-type="linenumber">282</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ProjectMemberCreateComponentTitle" datatype="html">
+        <source> Mitarbeiter erstellen </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feature/project-member/project-member-create/project-member-create.component.html</context>
+          <context context-type="linenumber">7,9</context>
+        </context-group>
+        <note priority="1" from="description">main title of projectmember create
+          page</note>
+        <note priority="1" from="meaning">title create projectmember</note>
+      </trans-unit>
+      <trans-unit id="ProjectMemberEditComponentTitle" datatype="html">
+        <source> Mitarbeiter bearbeiten </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feature/project-member/project-member-edit/project-member-edit.component.html</context>
+          <context context-type="linenumber">7,9</context>
+        </context-group>
+        <note priority="1" from="description">main title of projectmember editing
+          page</note>
+        <note priority="1" from="meaning">title edit projectmember</note>
+      </trans-unit>
+      <trans-unit id="ProjectMemberFormComponentFirstName" datatype="html">
+        <source>Vorname</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feature/project-member/project-member-form/project-member-form.component.html</context>
+          <context context-type="linenumber">17</context>
+        </context-group>
+        <note priority="1" from="description">projectmember firstname</note>
+      </trans-unit>
+      <trans-unit id="ProjectMemberFormComponentLastName" datatype="html">
+        <source>Nachname</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feature/project-member/project-member-form/project-member-form.component.html</context>
+          <context context-type="linenumber">27</context>
+        </context-group>
+        <note priority="1" from="description">projectmember lastname</note>
+      </trans-unit>
+      <trans-unit id="ProjectMemberFormComponentPosition" datatype="html">
+        <source>Position</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feature/project-member/project-member-form/project-member-form.component.html</context>
+          <context context-type="linenumber">37</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feature/project-member/project-member-form/project-member-form.component.html</context>
+          <context context-type="linenumber">63</context>
+        </context-group>
+        <note priority="1" from="description">projectmember position</note>
+      </trans-unit>
+      <trans-unit id="ProjectMemberFormComponentStartDate" datatype="html">
+        <source>Einstiegsdatum</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feature/project-member/project-member-form/project-member-form.component.html</context>
+          <context context-type="linenumber">47</context>
+        </context-group>
+        <note priority="1" from="description">projectmember startdate</note>
+      </trans-unit>
+      <trans-unit id="ProjectMemberTableHeader" datatype="html">
+        <source> Mitarbeiter </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feature/project-member/project-member-list/project-member-list.component.html</context>
+          <context context-type="linenumber">7,9</context>
+        </context-group>
+        <note priority="1" from="description">projectmember table header</note>
+      </trans-unit>
+      <trans-unit id="ProjectMemberListComponentCreateButton" datatype="html">
+        <source>Mitarbeiter anlegen</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feature/project-member/project-member-list/project-member-list.component.html</context>
+          <context context-type="linenumber">20</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ProjectMemberTableName" datatype="html">
+        <source>Monat</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feature/project-member/project-member-list/project-member-list.component.html</context>
+          <context context-type="linenumber">42</context>
+        </context-group>
+        <note priority="1" from="description">projectmember table name</note>
+      </trans-unit>
+      <trans-unit id="ProjectMemberTableDays" datatype="html">
+        <source> Gebuchte Tage </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feature/project-member/project-member-list/project-member-list.component.html</context>
+          <context context-type="linenumber">47,49</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feature/project-member/project-member-list/project-member-list.component.html</context>
+          <context context-type="linenumber">80,82</context>
+        </context-group>
+        <note priority="1" from="description">projectmember table days</note>
+      </trans-unit>
+      <trans-unit id="ProjectMemberTableDailyHours" datatype="html">
+        <source>Ø Soll Stunden</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feature/project-member/project-member-list/project-member-list.component.html</context>
+          <context context-type="linenumber">56</context>
+        </context-group>
+        <note priority="1" from="description">projectmember table dailyhours</note>
+      </trans-unit>
+      <trans-unit id="ProjectMemberListComponentEditButton" datatype="html">
+        <source>Mitarbeiter bearbeiten</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feature/project-member/project-member-list/project-member-list.component.html</context>
+          <context context-type="linenumber">125</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ProjectMemberListComponentTimeExpenseButton" datatype="html">
+        <source>Arbeitszeiterfassung</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feature/project-member/project-member-list/project-member-list.component.html</context>
+          <context context-type="linenumber">131</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ProjectMemberListComponentHolidayButton" datatype="html">
+        <source>Urlaub</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feature/project-member/project-member-list/project-member-list.component.html</context>
+          <context context-type="linenumber">137</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ProjectMemberListComponentDuplicateButton" datatype="html">
+        <source>Duplizieren</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feature/project-member/project-member-list/project-member-list.component.html</context>
+          <context context-type="linenumber">142</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ProjectMemberListComponentDeleteButton" datatype="html">
+        <source>Löschen</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feature/project-member/project-member-list/project-member-list.component.html</context>
+          <context context-type="linenumber">148</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ProjectCreateComponentTitle" datatype="html">
+        <source> Projekt erstellen </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feature/project/project-create/project-create.component.html</context>
+          <context context-type="linenumber">7,9</context>
+        </context-group>
+        <note priority="1" from="description">main title of project creation
+          page</note>
+        <note priority="1" from="meaning">title create project</note>
+      </trans-unit>
+      <trans-unit id="ProjectEditComponentTitle" datatype="html">
+        <source> Projekt bearbeiten </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feature/project/project-edit/project-edit.component.html</context>
+          <context context-type="linenumber">7,9</context>
+        </context-group>
+        <note priority="1" from="description">main title of project editing
+          page</note>
+        <note priority="1" from="meaning">title edit project</note>
+      </trans-unit>
+      <trans-unit id="ProjectFormComponentName" datatype="html">
+        <source>Projektname</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feature/project/project-form/project-form.component.html</context>
+          <context context-type="linenumber">18</context>
+        </context-group>
+        <note priority="1" from="description">project name</note>
+      </trans-unit>
+      <trans-unit id="ProjectFormComponentCustomer" datatype="html">
+        <source>Kunde</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feature/project/project-form/project-form.component.html</context>
+          <context context-type="linenumber">28</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/view/document-form/document-form.component.html</context>
+          <context context-type="linenumber">165</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/view/document-form/document-form.component.html</context>
+          <context context-type="linenumber">201</context>
+        </context-group>
+        <note priority="1" from="description">project customer</note>
+      </trans-unit>
+      <trans-unit id="ProjectFormComponentSelectCustomer" datatype="html">
+        <source> Bitte auswählen </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feature/project/project-form/project-form.component.html</context>
+          <context context-type="linenumber">40,42</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/view/document-form/document-form.component.html</context>
+          <context context-type="linenumber">137,139</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/view/document-form/document-form.component.html</context>
+          <context context-type="linenumber">181,183</context>
+        </context-group>
+        <note priority="1" from="description">please select customer if
+                            dropdown empty</note>
+        <note priority="1" from="meaning">project sel customer</note>
+      </trans-unit>
+      <trans-unit id="ProjectFormComponentSelectProjectLeader" datatype="html">
+        <source> Bitte auswählen </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feature/project/project-form/project-form.component.html</context>
+          <context context-type="linenumber">92,94</context>
+        </context-group>
+        <note priority="1" from="description">please select
+                                projectleader if dropdown
+                                empty</note>
+        <note priority="1" from="meaning">subproject sel projectleader</note>
+      </trans-unit>
+      <trans-unit id="ProjectListComponentCreateButton" datatype="html">
+        <source>Projekt erstellen</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feature/project/project-list/project-list.component.html</context>
+          <context context-type="linenumber">22</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ProjectListComponentShowButton" datatype="html">
+        <source>Projektdetails anzeigen</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feature/project/project-list/project-list.component.html</context>
+          <context context-type="linenumber">58</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ProjectListComponentEditButton" datatype="html">
+        <source>Projekt editieren</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feature/project/project-list/project-list.component.html</context>
+          <context context-type="linenumber">63</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ProjectListComponentDuplicateButton" datatype="html">
+        <source>Projekt duplizieren</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feature/project/project-list/project-list.component.html</context>
+          <context context-type="linenumber">68</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ProjectListComponentDeleteButton" datatype="html">
+        <source>Projekt löschen</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feature/project/project-list/project-list.component.html</context>
+          <context context-type="linenumber">74</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="SubProjectCreateComponentTitle" datatype="html">
+        <source> Unterprojekt erstellen </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feature/sub-project/sub-project-create/sub-project-create.component.html</context>
+          <context context-type="linenumber">7,9</context>
+        </context-group>
+        <note priority="1" from="description">main title of subproject create
+          page</note>
+        <note priority="1" from="meaning">title create subproject</note>
+      </trans-unit>
+      <trans-unit id="SubProjectFormComponentProjectMemberRate" datatype="html">
+        <source>Stundensatz</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feature/sub-project/sub-project-form/sub-project-form.component.html</context>
+          <context context-type="linenumber">174</context>
+        </context-group>
+        <note priority="1" from="description">subproject
+                            projectmemberrates</note>
+      </trans-unit>
+      <trans-unit id="ProjectFormComponentSelectWorker" datatype="html">
+        <source> Bitte auswählen </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feature/sub-project/sub-project-form/sub-project-form.component.html</context>
+          <context context-type="linenumber">202,204</context>
+        </context-group>
+        <note priority="1" from="description">please select if
+                                  dropdown
+                                  empty</note>
+        <note priority="1" from="meaning">subproject sel worker</note>
+      </trans-unit>
+      <trans-unit id="SubProjectTableInfo" datatype="html">
+        <source>Startdatum</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feature/sub-project/sub-project-list/sub-project-list-table/sub-project-list-table.component.html</context>
+          <context context-type="linenumber">5</context>
+        </context-group>
+        <note priority="1" from="description">subproject table name</note>
+      </trans-unit>
+      <trans-unit id="SubProjectTableName" datatype="html">
+        <source>Unterprojekt</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feature/sub-project/sub-project-list/sub-project-list-table/sub-project-list-table.component.html</context>
+          <context context-type="linenumber">10</context>
+        </context-group>
+        <note priority="1" from="description">subproject table name</note>
+      </trans-unit>
+      <trans-unit id="TimeExpComponentAddTimeExpenseButton" datatype="html">
+        <source>Arbeitszeit hinzufügen</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feature/time-exp/time-exp.component.html</context>
+          <context context-type="linenumber">166</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="TimeExpComponentRemoveTimeExpenseButton" datatype="html">
+        <source>Arbeitszeit entfernen</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feature/time-exp/time-exp.component.html</context>
+          <context context-type="linenumber">228</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="TimeExpComponentSaveButton" datatype="html">
+        <source> Speichern </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feature/time-exp/time-exp.component.html</context>
+          <context context-type="linenumber">244,246</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="TimeExpComponentAbortButton" datatype="html">
+        <source> Abbrechen </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feature/time-exp/time-exp.component.html</context>
+          <context context-type="linenumber">247,249</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="TimeSheetCalendarComponentPreviousMonth" datatype="html">
+        <source>Vorheriger Monat</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/time-sheet-calendar/time-sheet-calendar.component.html</context>
+          <context context-type="linenumber">9</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="TimeSheetCalendarComponentNextMonth" datatype="html">
+        <source>Nächster Monat</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/time-sheet-calendar/time-sheet-calendar.component.html</context>
+          <context context-type="linenumber">17</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="InvoiceManagementComponentComponentCreateButton" datatype="html">
+        <source>Dokument erstellen</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/view/invoice-management-component/invoice-management-component.component.html</context>
+          <context context-type="linenumber">21</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="NotFoundPageComponentTitle" datatype="html">
+        <source>404 error</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/view/not-found-page/not-found-page.component.html</context>
+          <context context-type="linenumber">2</context>
+        </context-group>
+        <note priority="1" from="description">error 404 title</note>
+      </trans-unit>
+      <trans-unit id="NotFoundPageComponentMessage" datatype="html">
+        <source> Page not found </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/view/not-found-page/not-found-page.component.html</context>
+          <context context-type="linenumber">3,5</context>
+        </context-group>
+        <note priority="1" from="description">error 404 message</note>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

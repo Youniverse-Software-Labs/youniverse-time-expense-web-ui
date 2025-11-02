@@ -1,0 +1,51 @@
+<!-- category-view.component.html -->
+<ul class="category-tree">
+  <li *ngFor="let category of categories">
+    <div
+      class="category-node"
+      [ngClass]="{
+        node: category.children && category.children.length > 0,
+        leaf: !category.children || category.children.length === 0
+      }"
+      (dragover)="onDragOver($event)"
+      (drop)="onDrop($event, category)">
+      <!-- Category info and toggle -->
+      <div class="category-info">
+        <span
+          *ngIf="category.children && category.children.length > 0"
+          (click)="toggleChildrenVisibility(category)"
+          class="category-toggle">
+          {{ category.isOpen ? '▼' : '►' }}
+        </span>
+        <span class="category-name"
+          >{{ category.name }} {{ mapping.has(category.id) ? '*' : '' }}</span
+        >
+      </div>
+
+      <!-- Buttons aligned to the right -->
+      <div class="category-actions">
+        <button
+          type="button"
+          class="btn mx-2"
+          (click)="onAddCategory(category)">
+          <i class="bi bi-plus-circle"></i>
+        </button>
+        <button
+          type="button"
+          class="btn mx-2"
+          (click)="onDeleteCategory(category)">
+          <i class="bi bi-trash-fill"></i>
+        </button>
+      </div>
+    </div>
+    <!-- Recursively display child categories if there are any -->
+    <div
+      *ngIf="
+        category.children && category.children.length > 0 && category.isOpen
+      ">
+      <tec-category-view
+        [categories]="category.children"
+        [mapping]="mapping"></tec-category-view>
+    </div>
+  </li>
+</ul>

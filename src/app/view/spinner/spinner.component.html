@@ -1,0 +1,31 @@
+<ng-container *ngIf="loading$ | ngrxPush; else notSpinning">
+  <div class="spinner">
+    <!--    <p>spinner is spinning!</p>-->
+    <div class="loader">
+      <div class="face">
+        <div class="circle"></div>
+      </div>
+      <div class="face">
+        <div class="circle"></div>
+      </div>
+    </div>
+  </div>
+
+  <!--  <div class="spinner-overlay">
+    <div class="spinner">
+      &lt;!&ndash;    <p>spinner is spinning!</p>&ndash;&gt;
+      <div class="loader">
+        <div class="face">
+          <div class="circle"></div>
+        </div>
+        <div class="face">
+          <div class="circle"></div>
+        </div>
+      </div>
+    </div>
+  </div>-->
+</ng-container>
+
+<ng-template #notSpinning>
+  <!--    <p>not spinning</p>-->
+</ng-template>

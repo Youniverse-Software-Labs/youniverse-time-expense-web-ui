@@ -1,0 +1,102 @@
+<div class="container-fluid">
+  <div class="row">
+    <!-- Date Picker Section -->
+    <div class="col-md-2">
+      <div class="form-group">
+        <label for="startDate">Zeitraum</label>
+        <input
+          type="date"
+          id="startDate"
+          [(ngModel)]="date"
+          (ngModelChange)="reload()"
+          class="form-control" />
+      </div>
+    </div>
+    <div class="col-md-2">
+      <div class="form-group">
+        <label for="periodicity">Periodizität</label>
+        <button
+          (click)="changePeriodicity()"
+          class="btn-primary"
+          id="periodicity">
+          {{ formatPeriodicity(periodicity) }}
+        </button>
+      </div>
+    </div>
+    <div class="col-md-2">
+      <div class="form-group">
+        <label for="datalevel">Datenebene</label>
+        <button (click)="changeDataLevel()" class="btn-primary" id="datalevel">
+          {{ formatDataLevel(dataLevel) }}
+        </button>
+      </div>
+    </div>
+    <div class="col-md-2">
+      <div class="form-group">
+        <label for="postings">Belege</label>
+        <button routerLink="postings" class="btn-primary" id="postings">
+          Anzeigen
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="row mt-2">
+    <div class="col-12">
+      <!-- Table Section -->
+      <div class="card border content">
+        <div class="card-body overflow-auto">
+          <h2>
+            {{ formatDateToDisplay(viewData?.startDate!) }} bis
+            {{ formatDateToDisplay(viewData?.endDate!) }}
+          </h2>
+          <table class="table table-borderless" *ngIf="viewData">
+            <thead>
+              <tr>
+                <th
+                  class="treetable-header"
+                  *ngFor="let headerName of viewData.columnHeaders"
+                  (click)="changePeriodicity()">
+                  {{ formatDateToMonthName(headerName) }}
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr
+                *ngFor="let row of viewData.categories; let i = index"
+                [style]="computeRowStyle(row)"
+                [id]="row.id + ''">
+                <td class="rowheader" [style]="compute(row, true)">
+                  <div
+                    class="rowIcon"
+                    (click)="toggleExpansionState(row)"></div>
+                  <div
+                    class="rowHeaderText"
+                    (click)="toggleExpansionState(row)"
+                    (mouseenter)="lastClickedValueRowIndex = i">
+                    {{ row.name }}
+                    <div class="" *cdkDragPlaceholder></div>
+                  </div>
+                </td>
+                <td
+                  class="treetable-data"
+                  [style]="compute(row, false)"
+                  *ngFor="let value of row.values; let i = index">
+                  <div
+                    data-toggle="modal"
+                    [style.color]="value < 0 ? 'red' : 'inherit'"
+                    data-target="#exampleModal">
+                    {{
+                      value
+                        | currency : 'EUR' : 'symbol-narrow' : '0.2-2' : 'de-DE'
+                    }}
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

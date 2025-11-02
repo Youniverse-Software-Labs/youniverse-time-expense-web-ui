@@ -1,0 +1,250 @@
+<!-- TIMEEXPENSE PAGE -->
+<div class="container" *ngIf="!invalidUser()">
+  <div class="row">
+    <div class="col-12">
+      <div class="row">
+        <div class="col col-md-6 col-lg-5 col-xl-4 order-md-2 mx-auto">
+          <tec-time-sheet-calendar
+            (dayClicked)="chooseDate($event)"
+            (monthChanged)="chooseDate($event)"
+            [setCurrentDate]="selectedDate"
+            [highlightedRed]="unsubmittedDays"
+            [highlightedGreen]="submittedDays"></tec-time-sheet-calendar>
+        </div>
+        <div class="col col-md-6 col-lg-5 col-xl-4">
+          <div class="row mt-3 mt-md-0">
+            <div class="col">
+              <h1>{{ 'Arbeitszeiterfassung' }}</h1>
+              Hallo
+              <span class="text-primary">{{
+                employee?.firstName + ' ' + employee?.lastName
+              }}</span
+              >, bitte erfasse deine Arbeitszeit.
+            </div>
+          </div>
+          <div class="row mt-2">
+            <div class="col-6 py-1">
+              <label for="date">Datum</label>
+              <input
+                type="date"
+                id="date"
+                class="form-control"
+                [(ngModel)]="selectedDate"
+                (change)="fetchTimeExpenses()" />
+            </div>
+          </div>
+          <div class="row mt-1">
+            <div class="col">
+              <label for="startTime">Arbeitsbeginn</label>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-6">
+              <input
+                type="time"
+                id="startTime"
+                class="form-control"
+                [(ngModel)]="startTime"
+                (change)="updateWorkingTime()" />
+            </div>
+            <div class="col-6 d-flex flex-colum">
+              <button
+                id="checkin"
+                class="form-control mt-auto"
+                (click)="checkin()">
+                <i class="fas fa-sign-in-alt button-icon"></i>
+                Einchecken
+              </button>
+            </div>
+          </div>
+          <div class="row mt-1">
+            <div class="col">
+              <label for="endTime">Arbeitsende</label>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-6">
+              <input
+                type="time"
+                id="endTime"
+                class="form-control"
+                [(ngModel)]="endTime"
+                (change)="updateWorkingTime()" />
+            </div>
+            <div class="col-6 d-flex flex-colum">
+              <button
+                id="checkout"
+                class="form-control mt-auto"
+                (click)="checkout()">
+                <i class="fas fa-sign-out-alt button-icon"></i>
+                Auschecken
+              </button>
+            </div>
+          </div>
+          <div class="row mt-1">
+            <div class="col">
+              <label for="breakTime">Pause (min)</label>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-6">
+              <input
+                inputmode="numeric"
+                type="number"
+                id="breakTime"
+                class="form-control"
+                placeholder="-"
+                [maxLength]="3"
+                [(ngModel)]="breakDurationMinutes"
+                [ngModelOptions]="{ updateOn: 'change' }"
+                (ngModelChange)="updateWorkingTime()"
+                step="15" />
+            </div>
+            <div class="col-6 d-flex flex-colum">
+              <button
+                id="fillBreakTime"
+                class="form-control mt-auto"
+                (click)="fillBreakTime()">
+                <i class="fas fa-arrow-up button-icon"></i>
+                Auffüllen
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row mt-3">
+        <div class="col-12">
+          <div *ngIf="totalWorkDurationInMinutes > 0" class="color-red">
+            Arbeitszeit:
+            <span
+              >{{ totalWorkDurationInMinutes }} min ({{
+                Utilities.minutesToHHMM(totalWorkDurationInMinutes)
+              }}
+              h)</span
+            >
+          </div>
+          <div *ngIf="employee">
+            <div
+              *ngIf="
+                completelyValidBooked(
+                  totalWorkDurationInMinutes,
+                  startTime,
+                  endTime
+                )
+              "
+              class="color-green">
+              Arbeitszeit vollständig gebucht ({{
+                Utilities.computeDurationInHours(startTime, endTime)
+              }})
+            </div>
+            <div *ngIf="employee.dailyMinutesToWork > 0">
+              Sollarbeitszeit
+              <span class="text-primary"
+                >&#xD8;
+                {{
+                  Utilities.formatMinutes(employee.dailyMinutesToWork, true)
+                }}</span
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!--    expense matrix-->
+  <div class="row">
+    <div class="col col-md-10 col-lg-9 col-xl-7">
+      <div class="row mt-4 mb-1 align-items-end">
+        <div class="col col-lg-4 col-sm-5"><label>Projekt</label></div>
+        <div class="col col-lg-4 col-sm-6"><label>Unterprojekt</label></div>
+        <div class="col-3 d-none d-lg-block"><label>Arbeitszeit</label></div>
+        <div class="col-2 col-sm-1">
+          <button
+            (click)="addTimeExpense()"
+            class="btn btn-outline-primary"
+            title="Arbeitszeit hinzufügen"
+            i18n-title="@@TimeExpComponentAddTimeExpenseButton">
+            <i class="fas fa-add"></i>
+          </button>
+        </div>
+      </div>
+      <ng-container *ngFor="let expense of timeExpenses; let i = index">
+        <div class="row row-gap-2">
+          <div class="col-lg-4 col-sm-5">
+            <select
+              id="project"
+              class="form-select form-control"
+              [(ngModel)]="expense.projectId">
+              <option value="" selected disabled>Bitte auswählen</option>
+              <option
+                *ngFor="let project of projects"
+                [value]="project.projectId">
+                {{ project.name }}
+              </option>
+            </select>
+          </div>
+          <div class="col-lg-4 col-sm-6">
+            <select
+              id="subProject"
+              class="form-select form-control"
+              [(ngModel)]="expense.subProjectId">
+              <option value="" selected disabled>Bitte auswählen</option>
+              <option
+                *ngFor="let project of subProjectsOf(expense.projectId)"
+                [value]="project.subProjectId">
+                {{ project.name }}
+              </option>
+            </select>
+          </div>
+          <div class="col-lg-3 col-sm-11">
+            <input
+              type="time"
+              id="sub-project-time"
+              [ngModel]="Utilities.formatAsTime(expense.durationInMinutes)"
+              (ngModelChange)="setDuration(expense, $event)"
+              class="form-control" />
+          </div>
+        </div>
+        <div class="row">
+          <div class="container">
+            <div class="row mt-2">
+              <div class="col col-md-11">
+                <input
+                  [(ngModel)]="expense.comment"
+                  class="form-control"
+                  placeholder="Kommentar" />
+              </div>
+              <div class="col-2 col-sm-1">
+                <div>
+                  <button
+                    type="button"
+                    (click)="deleteRow(expense)"
+                    class="btn btn-danger"
+                    title="Arbeitszeit entfernen"
+                    i18n-title="@@TimeExpComponentRemoveTimeExpenseButton">
+                    <i class="fas fa-trash-alt"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <hr />
+      </ng-container>
+      <div class="row mt-3 mb-3">
+        <div class="col-12">
+          <button
+            (click)="save()"
+            [disabled]="!valid()"
+            i18n="@@TimeExpComponentSaveButton">
+            Speichern
+          </button>
+          <button (click)="abort()" i18n="@@TimeExpComponentAbortButton">
+            Abbrechen
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

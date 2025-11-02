@@ -1,0 +1,55 @@
+.label {
+  font-size: 12px;
+  font-style: italic;
+  word-wrap: normal;
+}
+
+.row {
+  margin-top: 15px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.operation-bar {
+  margin-bottom: 10px;
+  margin-top: 10px;
+}
+
+.operation-bar button {
+  margin-right: 10px;
+}
+
+.tile-grid {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.group {
+  margin-bottom: 10px;
+}
+
+.group h4 {
+  margin: 0;
+}
+
+.tiles {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.tile {
+  flex-basis: calc(10%);
+  transform: scale(0.92); /* Innere Skalierung auf 92% */
+}
+
+.container-te {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100vw;
+  height: 40vh; /* Adjust the height as needed */
+}
+
+.centered-text {
+  text-align: center;
+}

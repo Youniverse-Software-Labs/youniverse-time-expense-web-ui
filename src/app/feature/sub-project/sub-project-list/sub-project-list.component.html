@@ -1,0 +1,42 @@
+<div class="container" *ngIf="project$ | async as project">
+  <div class="row">
+    <div class="col-lg-8 col-xl-6 mx-auto mb-4">
+      <div class="row">
+        <div class="col-12">
+          <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item"><a routerLink="/">Home</a></li>
+              <li class="breadcrumb-item">
+                <a routerLink="/projects">Projekte</a>
+              </li>
+              <li class="breadcrumb-item active" aria-current="page">
+                {{ project.name }}
+              </li>
+            </ol>
+          </nav>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-sm-12 col-md-10">
+          <div class="d-inline-flex justify-content-between w-100">
+            <input type="text" [(ngModel)]="filterText" placeholder="Suche" />
+            <button
+              [routerLink]="['sub-projects', 'create']"
+              class="fas fa-add ms-3"></button>
+          </div>
+        </div>
+        <div class="col-sm-12 col-md-2 text-center">
+          <input
+            type="checkbox"
+            id="includeArchived"
+            [(ngModel)]="includeArchived" />
+          <label for="includeArchived"> gelöschte </label>
+        </div>
+      </div>
+      <tec-sub-project-list-table
+        [project]="project"
+        [filterText]="filterText"
+        [includeArchived]="includeArchived"></tec-sub-project-list-table>
+    </div>
+  </div>
+</div>
