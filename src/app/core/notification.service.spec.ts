@@ -1,0 +1,24 @@
+import { TestBed } from '@angular/core/testing';
+
+import { NotificationService } from './notification.service';
+import { ToastrService } from 'ngx-toastr';
+
+describe('NotificationService', () => {
+  let service: NotificationService;
+
+  beforeEach(() => {
+    TestBed.configureTestingModule({
+      providers: [
+        {
+          provide: ToastrService,
+          useValue: {},
+        },
+      ],
+    });
+    service = TestBed.inject(NotificationService);
+  });
+
+  it('should be created', () => {
+    expect(service).toBeTruthy();
+  });
+});

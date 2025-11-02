@@ -1,0 +1,110 @@
+.tile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 12.5em;
+  height: 100%;
+  padding: 0.5em;
+  border: 1px solid #ccc;
+  border-radius: 0.5em;
+  background-color: #f1f1f1;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease-in-out;
+  overflow: hidden;
+}
+
+.tile:hover .slide-menu {
+  top: 0;
+  visibility: visible;
+}
+
+.slide-menu {
+  position: absolute;
+  visibility: hidden;
+  top: 20%;
+  left: 5px;
+  width: 100%;
+  padding: 0px;
+  background-color: #f1f1f1;
+  transition: top 0.3s ease;
+}
+
+.tile:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.tile-image {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: nowrap;
+  width: 100%;
+}
+
+.tile-image h3 {
+  font-size: 1.2em;
+  align-self: flex-start;
+  color: var(--primary-color);
+  margin-left: 0.5em;
+}
+
+.name {
+  word-break: break-word;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: pre-wrap;
+  font-size: 1.2em;
+  font-weight: bold;
+  color: var(--primary-color);
+  margin-bottom: 0.5em;
+}
+
+.tile-content {
+  width: 100%;
+}
+
+.tile-content-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.left-label {
+  text-align: left;
+  overflow: clip;
+
+  white-space: nowrap;
+}
+
+.right-label {
+  text-align: right;
+
+  white-space: nowrap;
+}
+
+.smallest {
+  font-size: 0.8em;
+  white-space: normal;
+}
+
+.title {
+  word-break: break-word;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: pre-wrap;
+  font-size: 1em;
+  font-weight: bold;
+}
+
+/* Add additional styles for icons using appropriate class names */
+.fa-solid.fa-file-invoice-dollar {
+  margin: 0;
+  position: absolute;
+  /* Styles for the invoice icon */
+}
+
+.fa-solid.fa-file-lines {
+  /* Styles for the non-invoice icon */
+}

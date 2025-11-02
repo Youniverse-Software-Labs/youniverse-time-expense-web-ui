@@ -1,0 +1,24 @@
+<div class="row mt-3 d-flex align-items-center">
+  <div class="col-8 col-md-6 mb-1">
+    <a
+      class="text-decoration-none fs-5"
+      [routerLink]="['fixed-projects', fixedProject.id, 'edit']">
+      {{ fixedProject.name }}
+    </a>
+  </div>
+  <div class="col-4 col-md-3">
+    {{ fixedProject.startDate | date : 'dd.MM.yyyy' }}
+  </div>
+  <div class="col-12 col-md-3 d-flex justify-content-md-end">
+    <button
+      [routerLink]="['fixed-projects', fixedProject.id, 'edit']"
+      class="fas fa-edit"></button>
+    <button
+      (click)="clickedDuplicate.emit(fixedProject)"
+      class="fas fa-clone"></button>
+    <button
+      (confirm)="clickedDelete.emit(fixedProject)"
+      appConfirm
+      class="fas fa-trash-alt"></button>
+  </div>
+</div>

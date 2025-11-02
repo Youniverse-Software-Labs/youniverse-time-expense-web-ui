@@ -1,0 +1,51 @@
+.value-input {
+  background-color: #ffffff;
+  border: 1px solid #ccc;
+  padding: 10px;
+  box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 1024px; /* Set the width of your element */
+  height: 768px; /* Set the height of your element */
+  margin-top: -384px; /* Half of the height to center vertically */
+  margin-left: -512px; /* Half of the width to center horizontally */
+  overflow: scroll;
+  z-index: 1000;
+}
+
+.value-input input {
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  margin-bottom: 10px;
+}
+
+.value-input button {
+  background-color: #007bff;
+  color: #fff;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.value-input button:hover {
+  background-color: #0056b3;
+}
+
+.table-container {
+  max-height: 600px; /* Set a fixed height for the container */
+  overflow-y: auto; /* Enable vertical scrolling */
+  overflow-x: hidden; /* Disable horizontal scrolling */
+}
+
+/* Ensuring that the table headers remain visible */
+.table-container thead th {
+  position: sticky;
+  top: 0;
+  background-color: #343a40; /* Match the header background color */
+  z-index: 1;
+}

@@ -1,0 +1,21 @@
+name: Lint
+
+concurrency:
+  group: ${{ github.ref_name }}
+  cancel-in-progress: true
+
+on:
+  push:
+    branches-ignore: [production]
+
+jobs:
+  type-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Youniverse-Software-Labs/.github/.github/actions/setup-node@v0.0.0
+        with:
+          node-version: 20
+          node-auth-token: ${{ secrets.CI_TOKEN }}
+      - name: Check types
+        run: npx tsc --noEmit

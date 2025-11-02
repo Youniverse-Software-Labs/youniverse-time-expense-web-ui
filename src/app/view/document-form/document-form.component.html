@@ -1,0 +1,330 @@
+<form [formGroup]="form">
+  <fieldset>
+    <div class="table-responsive mt-3">
+      <table class="tec-table table">
+        <thead class="table-dark">
+          <tr>
+            <th>
+              <label for="document_type" class="margin-right-15">Typ</label>
+              <select
+                formControlName="document_type"
+                type="number"
+                id="document_type">
+                <option value="offer">Angebot</option>
+                <option value="invoice">Rechnung</option>
+                <option value="timesheet">Zeitnachweis</option>
+              </select>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <div *ngIf="form.get('document_type').value !== 'timesheet'">
+                <label for="rate">Stundensatz</label>
+                <input formControlName="hourly_rate" type="number" id="rate" />
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <div id="datebox">
+                <div class="table-responsive mt-3">
+                  <table class="tec-table table">
+                    <tbody>
+                      <tr *ngIf="form.get('document_type').value !== 'offer'">
+                        <td>
+                          <div class="form-group">
+                            <label for="performance_period_start"
+                              >Leistungszeitraum - Anfang</label
+                            >
+                            <input
+                              type="date"
+                              class="tec-date-input"
+                              id="performance_period_start"
+                              formControlName="performance_period_start"
+                              [value]="Utilities.getFirstDayOfMonth()"
+                              (change)="performancePeriodChanged()"
+                              required />
+                          </div>
+                        </td>
+                        <td>
+                          <div class="form-group">
+                            <label for="performance_period_end"
+                              >Leistungszeitraum - Ende</label
+                            >
+                            <input
+                              type="date"
+                              class="tec-date-input"
+                              id="performance_period_end"
+                              formControlName="performance_period_end"
+                              [value]="Utilities.getLastDayOfMonth()"
+                              (change)="performancePeriodChanged()"
+                              required />
+                          </div>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                  <table class="tec-table table">
+                    <thead>
+                      <tr
+                        *ngIf="form.get('document_type').value !== 'timesheet'">
+                        <td>
+                          <div class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              id="total_row_checkbox"
+                              formControlName="include_total" />
+                            <label
+                              class="form-check-label"
+                              for="total_row_checkbox"
+                              >Summenzeile</label
+                            >
+                          </div>
+                        </td>
+                        <td>
+                          <div class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              id="subtotal_row_checkbox"
+                              formControlName="include_subtotal" />
+                            <label
+                              class="form-check-label"
+                              for="subtotal_row_checkbox"
+                              >Zwischensumme</label
+                            >
+                          </div>
+                        </td>
+                        <td>
+                          <div class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              id="taxes_row_checkbox"
+                              formControlName="include_taxes" />
+                            <label
+                              class="form-check-label"
+                              for="taxes_row_checkbox"
+                              >USt. ausweisen</label
+                            >
+                          </div>
+                        </td>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>
+                          <label for="contact_person">Ansprechpartner</label>
+                          <ng-container
+                            class="customer-list"
+                            *ngIf="
+                              company_contacts$ | async as company_contacts
+                            ">
+                            <select
+                              class="form-select form-control"
+                              formControlName="contact_person"
+                              id="contact_person">
+                              <ng-container
+                                *ngIf="!form.controls['contact_person'].value">
+                                <option
+                                  value=""
+                                  i18n="
+                                    project sel customer|please select customer
+                                    if dropdown
+                                    empty@@ProjectFormComponentSelectCustomer">
+                                  Bitte auswählen
+                                </option>
+                              </ng-container>
+                              <ng-container
+                                *ngFor="
+                                  let contact of company_contacts
+                                    | filterArchived : false
+                                ">
+                                <option [ngValue]="contact">
+                                  {{
+                                    contact.firstName + ' ' + contact.lastName
+                                  }}
+                                </option>
+                              </ng-container>
+                            </select>
+                          </ng-container>
+                        </td>
+                        <td
+                          *ngIf="
+                            form.get('document_type').value === 'offer' ||
+                            form.get('document_type').value === 'invoice'
+                          "
+                          colspan="2">
+                          <label
+                            for="customerId"
+                            i18n="
+                              project customer@@ProjectFormComponentCustomer"
+                            >Kunde</label
+                          >
+                          <ng-container
+                            class="customer-list"
+                            *ngIf="customers$ | async as customers">
+                            <select
+                              class="form-select form-control"
+                              formControlName="customer"
+                              id="customerId">
+                              <ng-container
+                                *ngIf="!form.controls['customer'].value">
+                                <option
+                                  value=""
+                                  i18n="
+                                    project sel customer|please select customer
+                                    if dropdown
+                                    empty@@ProjectFormComponentSelectCustomer">
+                                  Bitte auswählen
+                                </option>
+                              </ng-container>
+                              <ng-container *ngFor="let customer of customers">
+                                <option [ngValue]="customer">
+                                  {{ customer.name }}
+                                </option>
+                              </ng-container>
+                            </select>
+                          </ng-container>
+                        </td>
+                        <td
+                          *ngIf="
+                            form.get('document_type').value === 'timesheet'
+                          ">
+                          <label
+                            for="subProject"
+                            i18n="
+                              project customer@@ProjectFormComponentCustomer"
+                            >Unterprojekt</label
+                          >
+                          <ng-container
+                            class="customer-list"
+                            *ngIf="subProject$ | async as subProjects">
+                            <select
+                              class="form-select form-control"
+                              formControlName="subProject"
+                              id="subProject"
+                              [value]="subProject">
+                              <ng-container
+                                *ngIf="!form.controls['subProject'].value">
+                                <option value="">Bitte auswählen</option>
+                              </ng-container>
+                              <ng-container
+                                *ngFor="
+                                  let subProject of subProjects
+                                    | filterArchived : false
+                                ">
+                                <option [ngValue]="subProject.id">
+                                  {{
+                                    subProject.projectName +
+                                      ' - ' +
+                                      subProject.name
+                                  }}
+                                </option>
+                              </ng-container>
+                            </select>
+                          </ng-container>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </fieldset>
+
+  <fieldset class="margin-top-15">
+    <div class="table-responsive mt-3">
+      <table
+        class="tec-table table"
+        *ngIf="form.get('document_type').value !== 'timesheet'">
+        <thead class="table-dark">
+          <tr>
+            <th>
+              Leistung
+              <button class="fa-xs fa-add" (click)="addService()"></button>
+            </th>
+            <th>Stunden</th>
+            <th>Aktionen</th>
+          </tr>
+        </thead>
+        <tbody formArrayName="services">
+          <tr
+            [formGroupName]="i"
+            *ngFor="let service of serviceControls.controls; let i = index">
+            <td>
+              <input
+                type="text"
+                formControlName="service_name"
+                name="service_name{{ i }}" />
+            </td>
+            <td>
+              <input
+                type="number"
+                formControlName="service_amount"
+                name="service_amount{{ i }}" />
+            </td>
+            <td>
+              <button
+                type="button"
+                (click)="deleteService(i)"
+                class="fas fa-trash-alt"></button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </fieldset>
+
+  <div *ngIf="form.get('document_type').value === 'timesheet'">
+    <tec-time-expense-selector
+      [startDate]="startDate"
+      [endDate]="endDate"
+      [subProjectID]="subProject"
+      (selectedTimeExpenses)="
+        timeExpenseSelected($event)
+      "></tec-time-expense-selector>
+  </div>
+
+  <fieldset class="margin-top-15">
+    <table>
+      <tbody>
+        <tr>
+          <th>
+            <button
+              [disabled]="form.invalid"
+              type="submit"
+              (click)="create()"
+              i18n="save btn@@FormComponentSaveButton">
+              Speichern
+            </button>
+            <button
+              type="button"
+              (click)="cancel()"
+              i18n="cancel btn@@FormComponentCancelButton">
+              Abbrechen
+            </button>
+            <button
+              *ngIf="editMode"
+              type="button"
+              (click)="create()"
+              class="fas fa-clone"></button>
+            <button
+              *ngIf="editMode"
+              type="button"
+              (confirm)="delete()"
+              appConfirm
+              class="fas fa-trash-alt"></button>
+          </th>
+        </tr>
+      </tbody>
+    </table>
+  </fieldset>
+</form>

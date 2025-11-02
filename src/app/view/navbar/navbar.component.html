@@ -1,0 +1,144 @@
+<div class="tec-navbar-headline">
+  <button class="tec-navbar-toggle-button" (click)="toggleNavbar()">
+    <i class="fa fa-bars"></i>
+  </button>
+  <div #iconButton class="tec-navbar-headline-buttons">
+    <button routerLink="/" class="tec-navbar-toggle-button">
+      <i class="fas fa-home"></i>
+    </button>
+    <ng-container *ngIf="newMessagesCount$ | async as newMessagesCount">
+      <button
+        id="bellButton"
+        (click)="toggleNotificationPopup()"
+        class="tec-notification-toggle-button tec-navbar-toggle-button"
+        [ngClass]="{ highlighted: newMessagesCount > 0 }">
+        <i class="fas fa-bell"></i>
+        <span class="badge" *ngIf="newMessagesCount > 0">{{
+          newMessagesCount
+        }}</span>
+      </button>
+    </ng-container>
+    <a [href]="infoUrl" target="_blank">
+      <button class="tec-navbar-toggle-button">
+        <i class="fas fa-info-circle"></i>
+      </button>
+    </a>
+    <button routerLink="/customers" class="tec-navbar-toggle-button">
+      <i class="fas fa-handshake"></i>
+    </button>
+    <button routerLink="/project-members" class="tec-navbar-toggle-button">
+      <i class="fas fa-user-tie"></i>
+    </button>
+    <button routerLink="/projects" class="tec-navbar-toggle-button">
+      <i class="fas fa-project-diagram"></i>
+    </button>
+    <button
+      [routerLink]="'time-expenses/' + (user$ | async)?.projectMemberId"
+      class="tec-navbar-toggle-button">
+      <i class="fas fa-clock"></i>
+    </button>
+    <button
+      *ngIf="permissionService.hasAdminPermission()"
+      routerLink="/younivoice"
+      class="tec-navbar-toggle-button">
+      <i class="fas fa-file-invoice-dollar"></i>
+    </button>
+  </div>
+</div>
+<div
+  class="tec-notification"
+  [ngClass]="{ 'tec-notification-extended': notificationPopupExpanded }"
+  (click)="toggleNotificationPopup()">
+  <tec-notification></tec-notification>
+</div>
+<div
+  #navbar
+  class="tec-navbar"
+  [ngClass]="{ 'tec-navbar-extended': navbarExpanded }"
+  (click)="toggleNavbar()">
+  <div class="tec-navbar-content-section">
+    <div class="tec-navbar-top-section">
+      <div class="tec-navbar-buttons">
+        <button class="tec-custom-button" routerLink="landing">
+          <i class="fas fa-home"></i>
+          Home
+        </button>
+        <button
+          class="tec-custom-button"
+          [routerLink]="'time-expenses/' + (user$ | async)?.projectMemberId">
+          <i class="fas fa-clock"></i>
+          Zeiterfassung
+        </button>
+        <button
+          class="tec-custom-button"
+          [routerLink]="'holidays/' + (user$ | async)?.projectMemberId">
+          <i class="fas fa-umbrella-beach"></i>
+          Urlaub
+        </button>
+        <ng-container *ngIf="permissionService.hasAdminPermission()">
+          <h4 class="mt-2">Geschäftsführung</h4>
+          <button class="tec-custom-button" routerLink="customers">
+            <i class="fas fa-handshake"></i>
+            Kunden
+          </button>
+          <button class="tec-custom-button" routerLink="project-members">
+            <i class="fas fa-user-tie"></i>
+            Mitarbeiter
+          </button>
+          <button class="tec-custom-button" routerLink="projects">
+            <i class="fas fa-project-diagram"></i>
+            Projekte
+          </button>
+          <button class="tec-custom-button" routerLink="time-expenses/report">
+            <i class="fas fa-chart-bar"></i>
+            Zeitaufwand Reports
+          </button>
+          <button class="tec-custom-button" routerLink="holidays/manage">
+            <i class="fas fa-calendar"></i>
+            Urlaubsverwaltung
+          </button>
+          <button class="tec-custom-button" routerLink="billing">
+            <i class="fas fa-envelope-circle-check"></i>
+            Projektabrechnungen
+          </button>
+          <button class="tec-custom-button" routerLink="younivoice">
+            <i class="fas fa-file-invoice-dollar"></i>
+            Dokumente
+          </button>
+          <button class="tec-custom-button" routerLink="finance">
+            <i class="fas fa-dollar-sign"></i>
+            Finanzen
+          </button>
+        </ng-container>
+      </div>
+    </div>
+    <div class="tec-navbar-bottom-section">
+      <div class="tec-navbar-bottom-text">
+        Angemeldet als {{ (user$ | async)?.roles }}
+        <br />
+        <br />
+        <span
+          *ngIf="(user$ | async)?.email; else notAuthorized"
+          class="color-ccc"
+          >{{ (user$ | async)?.email }}</span
+        >
+        <ng-template #notAuthorized
+          >NOT AUTHORIZED ONLY CACHED DATA please refresh browser</ng-template
+        >
+        <br />
+        <br />
+        <button
+          class="tec-small-button"
+          *ngIf="user$ | async"
+          routerLink="#"
+          (click)="logout()">
+          Abmelden
+        </button>
+        <div class="tec-navbar-bottomline">
+          {{ version }}
+          <div class="tec-navbar-bottomline-space"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,101 @@
+<div class="container">
+  <div class="row">
+    <div class="col-12">
+      <h1>Dokumente</h1>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col">
+      <input
+        type="text"
+        [(ngModel)]="searchTerm"
+        placeholder="Suche"
+        (input)="filterItems()"
+        id="search-bar" />
+    </div>
+    <div class="col text-start">
+      <button
+        routerLink="/younivoice/create"
+        class="fas fa-add"
+        i18n-title="@@InvoiceManagementComponentComponentCreateButton"
+        title="Dokument erstellen"></button>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col">
+      <label for="filter-select"> Auswahl </label>
+      <select
+        class="form-select form-control"
+        [(ngModel)]="filterType"
+        (change)="filterItems()"
+        id="filter-select">
+        <option value="all">Alle Dokumente</option>
+        <option value="offer">Nur Angebote</option>
+        <option value="invoice">Nur Rechnungen</option>
+      </select>
+      <br />
+      <br />
+      {{ filteredItems.length }} Dokumente
+      <span class="ms-4">Umsatz: {{ computeRevenue(filteredItems) }}</span>
+      <span class="ms-4">Stunden: {{ computeHours(filteredItems) }}</span>
+      <br />
+      <br />
+      <ng-container *ngIf="filteredItems.length === 0">
+        <div class="table-responsive mt-3">
+          <table class="tec-table table">
+            <tbody>
+              <tr>
+                <td>Keine Dokumente gefunden</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </ng-container>
+      <ng-container *ngFor="let month of Object.keys(groupedItems)">
+        <div class="table-responsive mt-3">
+          <table class="tec-table table">
+            <thead class="table-dark">
+              <tr>
+                <th colspan="4">
+                  {{ month | date : 'MMMM yyyy' }}
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  {{ groupedItems[month].length }}
+                  <ng-container *ngIf="groupedItems[month].length != 1"
+                    >Dokumente</ng-container
+                  >
+                  <ng-container *ngIf="groupedItems[month].length === 1"
+                    >Dokument</ng-container
+                  >
+                  <span class="ms-4"
+                    >Umsatz: {{ computeRevenue(groupedItems[month]) }}</span
+                  >
+                  <span class="ms-4"
+                    >Stunden: {{ computeHours(groupedItems[month]) }}</span
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td colspan="4">
+                  <div class="tile-grid">
+                    <div class="tiles">
+                      <div
+                        *ngFor="let item of groupedItems[month]"
+                        class="tile">
+                        <item-tile [item]="item"></item-tile>
+                      </div>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </ng-container>
+    </div>
+  </div>
+</div>

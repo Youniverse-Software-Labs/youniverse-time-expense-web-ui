@@ -1,0 +1,19 @@
+<div class="container">
+  <div class="row">
+    <div class="col col-lg-6 mx-auto">
+      <h1
+        i18n="
+          title edit fixedproject|main title of fixedproject editing
+          page@@SubProjectEditComponentTitle">
+        Fixpreisprojekt bearbeiten
+      </h1>
+      <tec-fixed-project-form
+        *ngIf="fixedProject() as fixedProject"
+        [inputValue]="fixedProject"
+        (submitEvent)="onUpdate($event)"
+        (deleteEvent)="onDelete($event)"
+        (createEvent)="onCreate($event)">
+      </tec-fixed-project-form>
+    </div>
+  </div>
+</div>

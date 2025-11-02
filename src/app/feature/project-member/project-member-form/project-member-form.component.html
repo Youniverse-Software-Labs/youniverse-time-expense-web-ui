@@ -1,0 +1,101 @@
+<form [formGroup]="form" (ngSubmit)="submitForm()">
+  <fieldset>
+    <div class="table-responsive mt-3">
+      <table class="tec-table table">
+        <thead class="table-dark">
+          <tr>
+            <th>Mitarbeiterdaten</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <label
+                for="firstName"
+                i18n="
+                  projectmember firstname@@ProjectMemberFormComponentFirstName"
+                >Vorname</label
+              ><input formControlName="firstName" type="text" id="firstName" />
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <label
+                for="lastName"
+                i18n="
+                  projectmember lastname@@ProjectMemberFormComponentLastName"
+                >Nachname</label
+              ><input formControlName="lastName" type="text" id="lastName" />
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <label
+                for="position"
+                i18n="
+                  projectmember position@@ProjectMemberFormComponentPosition"
+                >Position</label
+              ><input formControlName="position" type="text" id="position" />
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <label
+                for="startDate"
+                i18n="
+                  projectmember startdate@@ProjectMemberFormComponentStartDate"
+                >Einstiegsdatum</label
+              >
+              <input
+                formControlName="startDate"
+                type="date"
+                id="startDate"
+                useValueAsLocalIso />
+            </td>
+          </tr>
+
+          <tr>
+            <td>
+              <label
+                for="position"
+                i18n="
+                  projectmember position@@ProjectMemberFormComponentPosition"
+                >Sollarbeitsstunden täglich</label
+              ><input
+                formControlName="dailyHoursToWork"
+                type="time"
+                id="dailyHoursToWork" />
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="row mt-2 mb-3">
+      <div class="col-md-12">
+        <button
+          [disabled]="form.invalid"
+          type="submit"
+          i18n="save btn@@FormComponentSaveButton">
+          Speichern
+        </button>
+        <button
+          type="button"
+          (click)="cancel()"
+          i18n="cancel btn@@FormComponentCancelButton">
+          Abbrechen
+        </button>
+        <button
+          *ngIf="editMode"
+          type="button"
+          (click)="create()"
+          class="fas fa-clone"></button>
+        <button
+          *ngIf="editMode"
+          type="button"
+          (confirm)="delete()"
+          appConfirm
+          class="fas fa-trash-alt"></button>
+      </div>
+    </div>
+  </fieldset>
+</form>

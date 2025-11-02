@@ -1,0 +1,49 @@
+<div class="timesheet-calendar">
+  <div class="calendar-header">
+    <!--    <h1>{{ title }}</h1>-->
+    <div class="container-te">
+      <button
+        type="button"
+        class="fas fa-minus"
+        i18n-title="@@TimeSheetCalendarComponentPreviousMonth"
+        title="Vorheriger Monat"
+        (click)="changeMonth(-1)"></button>
+      <h4>{{ currentDate | date : 'MM-YYYY' }}</h4>
+
+      <button
+        type="button"
+        class="fas fa-plus"
+        i18n-title="@@TimeSheetCalendarComponentNextMonth"
+        title="Nächster Monat"
+        (click)="changeMonth(+1)"></button>
+    </div>
+  </div>
+  <div class="calendar-body">
+    <!-- Calendar body content -->
+    <table class="calendar-table">
+      <thead>
+        <tr>
+          <th *ngFor="let day of daysInWeek">{{ day }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let week of weeksInMonth()">
+          <td
+            *ngFor="let day of week"
+            [ngClass]="{
+              weekend: isWeekEnd(day),
+              submittedHours : isHighlighted(day, highlightedGreen),
+              unsubmittedHours : isHighlighted(day, highlightedRed),
+              blueDays : isHighlighted(day, highlightedBlue),
+              nationalHolidays : isHighlighted(day, highlightedNationalHolidays),
+              highlighted: isSelectedDay(day),
+              grayed: !isCurrentMonth(day),
+            }"
+            (click)="onDayClick(day)">
+            {{ day.getDate() }}
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

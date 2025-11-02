@@ -1,0 +1,59 @@
+name: Deploy To Cloudfront
+
+on:
+    release:
+        types:
+            - published
+
+# Permissions to interact with GitHub's OIDC Token endpoint
+permissions:
+    id-token: write
+    contents: read
+
+jobs:
+    trigger-production:
+        if: ${{ github.event_name == 'release' }}
+        runs-on: ubuntu-latest
+
+        outputs:
+          is-deploy: ${{ steps.trigger-deploy.outputs.is-deploy }}
+
+        steps:
+            - name: Set regex
+              id: trigger-deploy
+              uses: Youniverse-Software-Labs/.github/.github/actions/set-deploy-regex@v0.0.0
+              with:
+                environment: production
+                version: ${{ github.event.release.tag_name }}
+                version-prefix: "v"
+
+    deploy-production:
+        needs: trigger-production
+        runs-on: ubuntu-latest
+
+        if: ${{ needs.trigger-production.outputs.is-deploy == 'true' }}
+
+        steps:
+            - uses: actions/checkout@v4
+            - uses: Youniverse-Software-Labs/.github/.github/actions/setup-node@v0.0.0
+              with:
+                node-version: 20
+                node-auth-token: ${{ secrets.CI_TOKEN }}
+
+            - name: Authenticate AWS
+              uses: Youniverse-Software-Labs/.github/.github/actions/authenticate-aws-account@v0.0.0
+              with:
+                role-to-assume: ${{ secrets.AWS_ROLE_TO_ASSUME }}
+                github-token: ${{ secrets.CI_TOKEN }}
+                aws-region: eu-central-1
+
+            - name: Build app
+              run: npm run build
+
+            - name: Deploy Production
+              uses: Youniverse-Software-Labs/.github/.github/actions/deploy-aws-cloudfront@v0.0.0
+              with:
+                  source-folder: "dist/timeexpenseclient"
+                  distribution-id: ${{ secrets.PRODUCTION_CLOUDFRONT_DISTRIBUTION_ID }}
+                  origin-bucket-name: production-${{ github.event.repository.name }}-cloudfront-origin
+                  deployed-version-name: ${{ github.event.release.tag_name }}

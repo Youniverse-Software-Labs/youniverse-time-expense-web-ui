@@ -1,0 +1,22 @@
+<div class="container">
+  <div class="row">
+    <div class="col col-lg-6 mx-auto">
+      <h1
+        i18n="
+          title edit project|main title of project editing
+          page@@ProjectEditComponentTitle">
+        Projekt bearbeiten
+      </h1>
+      <tec-project-form
+        *ngIf="project$ | ngrxPush as project"
+        [inputValue]="project"
+        [projectMembers]="projectMembers$ | ngrxPush"
+        [customers]="customers$ | ngrxPush"
+        [editLeaders]="true"
+        (submitEvent)="update($event)"
+        (deleteEvent)="delete($event)"
+        (createEvent)="create($event)">
+      </tec-project-form>
+    </div>
+  </div>
+</div>

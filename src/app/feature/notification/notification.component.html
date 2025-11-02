@@ -1,0 +1,20 @@
+<ng-container *ngIf="notifications$ | async as notifications">
+  <table class="text-start tec-notifications-box table-borderless">
+    <thead>
+      <th></th>
+      <th>Benachrichtigungen</th>
+      <th></th>
+    </thead>
+    <tbody *ngFor="let notification of notifications">
+      <td><i class="fas fa-circle-exclamation"></i></td>
+      <td>
+        <a
+          [href]="notification.link"
+          (click)="deleteNotification(notification.id)"
+          >{{ notification.title }}</a
+        >
+      </td>
+      <td>{{ notification.message }}</td>
+    </tbody>
+  </table>
+</ng-container>

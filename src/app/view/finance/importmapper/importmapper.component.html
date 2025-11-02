@@ -1,0 +1,39 @@
+<!-- mapping.component.html -->
+
+<div class="row m-lg-1">
+  <div class="col-md-5">
+    <div *ngIf="unclearedPostings.length === 0; else hasEntries">
+      Keine ungeklärten Belege gefunden.
+    </div>
+    <ng-template #hasEntries>
+      {{ unclearedPostings.length }} ungeklärte(n) Beleg(e) gefunden, insgesamt
+      <span class="bold-total">{{ getTotalSum() | euroFormat }}</span>
+    </ng-template>
+    <tec-accountsplitup
+      [showSplitup]="true"
+      [data]="unclearedPostings"></tec-accountsplitup>
+  </div>
+  <div class="col-md-5">
+    <div *ngIf="categories.length === 0; else hasMappingEntries">
+      Keine Kategorien gefunden.
+    </div>
+    <ng-template #hasMappingEntries>
+      Bitte weisen Sie die Kategorien zu
+    </ng-template>
+    <tec-category-view
+      [categories]="categories"
+      [mapping]="assignedMappings"></tec-category-view>
+  </div>
+  <div class="col-md-auto">
+    <button type="button" class="btn btn-outline-primary mx-2">
+      <i class="bi bi-plus-circle"></i>
+    </button>
+    <button
+      type="button"
+      class="btn btn-outline-primary"
+      [disabled]="assignedMappings.size == 0"
+      (click)="saveMappings()">
+      <i class="bi bi-save2-fill"></i>
+    </button>
+  </div>
+</div>

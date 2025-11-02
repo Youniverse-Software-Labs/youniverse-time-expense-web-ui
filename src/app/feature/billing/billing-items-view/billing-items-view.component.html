@@ -1,0 +1,49 @@
+<table class="table caption-top">
+  <thead>
+    <tr class="">
+      <th scope="col" class="text-center">#</th>
+      <th scope="col" class="fw-bold">Beschreibung</th>
+      <th scope="col" class="text-end">Menge</th>
+      <th scope="col" class="text-end">Preis</th>
+      <th scope="col" class="text-end">Gesamt</th>
+    </tr>
+  </thead>
+  <tbody class="table-group-divider">
+    @for (item of items; let i = $index; track i) {
+    <tr>
+      <th scope="row" class="text-center align-content-center">
+        {{ i + 1 }}
+      </th>
+      <td>{{ item.description }}</td>
+      <td class="text-end">{{ item.units }}</td>
+      <td class="text-end">{{ item.pricePerUnit | currency : 'EUR' }}</td>
+      <td class="text-end">{{ item.total | currency : 'EUR' }}</td>
+    </tr>
+    }
+    <tr class="sum-row">
+      <td class="text-center align-content-center text-black-50">
+        {{ items.length + 1 }}
+      </td>
+      <td colspan="3" class="text-black-50">Zwischensumme</td>
+      <td class="text-end text-black-50">
+        {{ getNetAmount() | currency : 'EUR' }}
+      </td>
+    </tr>
+    <tr>
+      <td class="text-center align-content-center text-black-50">
+        {{ items.length + 2 }}
+      </td>
+      <td colspan="3" class="text-black-50">zzgl. 19% Umsatzsteuer</td>
+      <td class="text-end text-black-50">
+        {{ getTaxes() | currency : 'EUR' }}
+      </td>
+    </tr>
+    <tr class="sum-row">
+      <td class="text-center align-content-center">
+        {{ items.length + 3 }}
+      </td>
+      <td colspan="3"><strong>Gesamt</strong></td>
+      <td class="text-end">{{ getTotal() | currency : 'EUR' }}</td>
+    </tr>
+  </tbody>
+</table>

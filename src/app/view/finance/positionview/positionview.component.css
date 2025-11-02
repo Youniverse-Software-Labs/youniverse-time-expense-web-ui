@@ -1,0 +1,37 @@
+.treetable-header {
+  font-weight: bolder;
+  font-size: larger;
+  color: white;
+  background-color: #212121;
+  white-space: nowrap;
+}
+
+.treetable-data {
+  font-size: 12px;
+  background-color: #f8f8f8;
+  /*border-bottom: 1px solid  #444;*/
+  color: #444;
+  transition: background-color 0.3s ease-in-out;
+  position: relative;
+}
+
+.treetable-data::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2px;
+  height: 100%;
+  background-color: #dcdcdc;
+  opacity: 1;
+}
+
+.treetable-data:hover {
+  background-color: #e0e0e0;
+  cursor: pointer;
+  color: #333;
+}
+
+.treetable-data:hover::before {
+  opacity: 1;
+}

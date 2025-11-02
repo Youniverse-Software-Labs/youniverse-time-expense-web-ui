@@ -1,0 +1,83 @@
+<div class="container">
+  <div class="row">
+    <div class="col-lg-8 col-xl-6 mx-auto mb-4">
+      <div class="container">
+        <div class="row">
+          <div class="col-12">
+            <nav aria-label="breadcrumb">
+              <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a routerLink="/">Home</a></li>
+                <li class="breadcrumb-item active">Projekte</li>
+              </ol>
+            </nav>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-sm-12 col-md-10">
+            <div class="d-inline-flex justify-content-between w-100">
+              <input type="text" [(ngModel)]="filterText" placeholder="Suche" />
+              <button
+                routerLink="create"
+                class="fas fa-add ms-3"
+                title="Projekt erstellen"
+                i18n-title="@@ProjectListComponentCreateButton"></button>
+            </div>
+          </div>
+          <div class="col-sm-12 col-md-2 text-center">
+            <input
+              type="checkbox"
+              id="includeArchived"
+              [(ngModel)]="includeArchived" />
+            <label for="includeArchived"> archivierte </label>
+          </div>
+        </div>
+        <div *ngIf="projects$ | async as projects">
+          <ng-container
+            *ngFor="
+              let project of projects
+                | filter : filterText
+                | filterArchived : includeArchived
+            ">
+            <div class="row mt-4">
+              <div class="col-12 col-sm-6 col-md-8">
+                <a class="text-decoration-none fs-5" [routerLink]="project.id">
+                  {{ project.name }}
+                </a>
+                <div [ngClass]="{ 'color-archived-text': project.archived }">
+                  {{ getCustomerName(project.customerId) | async }}
+                </div>
+              </div>
+              <div
+                class="col-12 col-sm-6 col-md-4 d-flex align-items-center justify-content-sm-end">
+                <span class="me-3">{{
+                  getProjectInfo(project.id) | async
+                }}</span>
+                <button
+                  [routerLink]="project.id"
+                  class="fas fa-list"
+                  title="Projektdetails anzeigen"
+                  i18n-title="@@ProjectListComponentShowButton"></button>
+                <button
+                  [routerLink]="project.id + '/edit'"
+                  class="fas fa-edit"
+                  title="Projekt editieren"
+                  i18n-title="@@ProjectListComponentEditButton"></button>
+                <button
+                  (click)="doDuplicate(project)"
+                  class="fas fa-clone"
+                  title="Projekt duplizieren"
+                  i18n-title="@@ProjectListComponentDuplicateButton"></button>
+                <button
+                  (confirm)="doDelete(project)"
+                  appConfirm
+                  class="fas fa-trash-alt"
+                  title="Projekt löschen"
+                  i18n-title="@@ProjectListComponentDeleteButton"></button>
+              </div>
+            </div>
+          </ng-container>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

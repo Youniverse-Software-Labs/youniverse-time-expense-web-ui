@@ -1,0 +1,19 @@
+<div class="container">
+  <div class="row">
+    <div class="col">
+      <h1
+        i18n="
+          title edit customer|main title of customer editing
+          page@@CustomerEditComponentTitle">
+        Kunden bearbeiten
+      </h1>
+      <tec-customer-form
+        *ngIf="customer$ | ngrxPush as customer"
+        [inputValue]="customer"
+        (submitEvent)="update($event)"
+        (deleteEvent)="delete($event)"
+        (createEvent)="create($event)">
+      </tec-customer-form>
+    </div>
+  </div>
+</div>

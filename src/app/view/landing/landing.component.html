@@ -1,0 +1,67 @@
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-12 d-flex justify-content-center">
+      <img
+        width="550x"
+        src="assets/logo.jpg"
+        alt="Youniverse Software Labs"
+        class="logo-image"/>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-12 d-flex justify-content-center">
+      <div class="text-center mb-4 mt-2">
+        <!-- Willkommensspruch -->
+        <p id="welcome-text" class="fs-3">{{ welcomeMessage }}</p>
+      </div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-12 d-flex justify-content-center flex-wrap mb-3">
+      <!-- Kunden Button -->
+      <ng-container *ngIf="permissionService.hasAdminPermission()">
+        <button routerLink="/customers" class="tec-big-button">
+          <i class="fas fa-handshake big-icon"></i>
+          <span class="fs-4">Kunden</span>
+        </button>
+
+        <!-- Mitarbeiter Button -->
+        <button routerLink="/project-members" class="tec-big-button">
+          <i class="fas fa-user-tie big-icon"></i>
+          <span class="fs-4">Mitarbeiter</span>
+        </button>
+
+        <!-- Projekte Button -->
+        <button routerLink="/projects" class="tec-big-button">
+          <i class="fas fa-project-diagram big-icon"></i>
+          <span class="fs-4">Projekte</span>
+        </button>
+      </ng-container>
+
+      <!-- Zeiterfassung Button -->
+      <button
+        [routerLink]="'/time-expenses/' + (user$ | async)?.projectMemberId"
+        class="tec-big-button">
+        <i class="fas fa-clock big-icon"></i>
+        <span class="fs-4">Zeiterfassung</span>
+      </button>
+
+      <!-- Urlaubsanträge Button -->
+      <button
+        [routerLink]="'/holidays/' + (user$ | async)?.projectMemberId"
+        class="tec-big-button">
+        <i class="fas fa-umbrella-beach"></i>
+        <span class="fs-4">Urlaub</span>
+      </button>
+
+      <!-- Dokumente Button -->
+      <button
+        *ngIf="permissionService.hasAdminPermission()"
+        routerLink="/younivoice"
+        class="tec-big-button">
+        <i class="fas fa-file-invoice-dollar big-icon"></i>
+        <span class="fs-4">Dokumente</span>
+      </button>
+    </div>
+  </div>
+</div>

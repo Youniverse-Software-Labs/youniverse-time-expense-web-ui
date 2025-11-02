@@ -1,0 +1,17 @@
+<div class="container">
+  <div class="row">
+    <div class="col col-lg-6 mx-auto">
+      <h1
+        i18n="
+          title create project|main title of project creation
+          page@@ProjectCreateComponentTitle">
+        Projekt erstellen
+      </h1>
+      <tec-project-form
+        [projectMembers]="projectMembers$ | ngrxPush"
+        [customers]="customers$ | ngrxPush"
+        [editLeaders]="false"
+        (submitEvent)="create($event)" />
+    </div>
+  </div>
+</div>

@@ -1,0 +1,36 @@
+<div class="row mt-3 d-flex align-items-center">
+  <div class="col-4 col-md-2">
+    {{ subProject.startDate | date : 'dd.MM.yyyy' }}
+  </div>
+  <div class="col-8 col-md-4 mb-1">
+    <a
+      class="text-decoration-none fs-4"
+      [routerLink]="['sub-projects', subProject.id, 'edit']"
+      [ngClass]="{
+        'color-archived-text': archived
+      }">
+      {{ subProject.name }}
+    </a>
+  </div>
+  <div class="col-12 col-md-2">
+    {{ Utilities.formatDuration(subProject.trackedMinutesTotal ?? 0) }}
+  </div>
+
+  <div class="col-12 col-md-2">
+    Monat:
+    {{
+      Utilities.formatDurationAsHours(subProject.trackedMinutesThisMonth ?? 0)
+    }}
+  </div>
+
+  <div class="col-12 col-md-2 d-flex justify-content-md-end">
+    <button
+      [routerLink]="['sub-projects', subProject.id, 'edit']"
+      class="fas fa-edit"></button>
+    <button (click)="doDuplicate(subProject)" class="fas fa-clone"></button>
+    <button
+      (confirm)="doDelete(subProject)"
+      appConfirm
+      class="fas fa-trash-alt"></button>
+  </div>
+</div>
